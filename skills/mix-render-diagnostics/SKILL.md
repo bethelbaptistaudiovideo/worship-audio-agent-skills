@@ -50,6 +50,7 @@ This skill does not own emotional target language or live-chain design. Translat
    - For deeper reference/candidate descriptors, use `band-sound-aimpoint/scripts/analyze_reference_audio.py --essentia` when Essentia is available; otherwise rely on the existing librosa/LUFS fields.
 
 4. Decide:
+   - In the Mix Lab checkout, use [mix-critical-listening](../mix-critical-listening/SKILL.md) for a blind pass on authorized excerpts before revealing the candidate settings or scores. Keep measured results and listening observations separate.
    - Rank candidates by target-specific fit and reject objective failures first.
    - Grade each real candidate pass on the active aimpoint's 0-100 scale, and include confidence plus the reason the score changed.
    - Explain metric movement in audible terms: louder/softer, brighter/darker, more/less low-mid cloud, more/less transient punch, wider/narrower, more/less tail buildup.

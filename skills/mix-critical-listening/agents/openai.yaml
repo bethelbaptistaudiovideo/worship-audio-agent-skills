@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mix Lab Critical Listening"
+  short_description: "Compare blind renders and check the listening evidence"
+  default_prompt: "Use $mix-critical-listening to compare these Mix Lab renders blind, then reconcile your timestamped observations with Sounding.Board and suggest one reversible change."

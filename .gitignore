@@ -1,5 +1,12 @@
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Private Mix Lab runs and workstation-specific Codex integration
+/.mixlab/
+/.codex/config.toml
+/.agents/skills
 
 # Local/private audio and render artifacts
 *.wav

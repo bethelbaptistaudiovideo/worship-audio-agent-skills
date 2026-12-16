@@ -24,7 +24,7 @@ This workflow is strongest when the goal is to compare tone, dynamics, intelligi
 2. Pick a conservative Waves chain with `waves-live-plugin-chains`, using only plugins and topology that SuperRack can run live.
 3. Stage the candidate in REAPER with `reaper-session-automation`, keeping the chain serial and disabling ReaInsert or live hardware effects during offline renders.
 4. Render controlled snippets: raw baseline, known-good baseline, then candidate sections such as sparse verse, dense chorus, and late-service energy.
-5. Analyze with `mix-render-diagnostics` and listen: reject clipping, static, harshness, pumping, low-mid buildup, phase trouble, or lost lyric clarity before doing full-length renders.
+5. Use the [Mix Lab listening workflow](mix-lab.md) for candidate decisions. Screen the renders with `mix-render-diagnostics` and Sounding.Board, have Astra audition authorized blind clips, then reveal the measurements. Resolve artifacts and confirm the choice with the engineer before proceeding to transfer.
 6. Use `waves-live-plugin-chains` to plan the `.xps` transfer shape: single-plugin presets, rack-chain preset, or extracted plugin presets. Record plugin versions, mono/stereo format, sample rate, latency mode, and changed controls.
 7. Bring the chain into SuperRack through a native import or a cautious `.sprk`/`.xps` file workflow. If a plugin `.xps` is imported back into REAPER for auditioning, verify formatted parameter values before rendering; do not trust an API-accepted VST chunk write by itself.
 8. Validate deployment with `superrack-session-files`: plugin order, bypass state, disabled state, sidechains, rack routing, snapshots, recall-safe state, latency, and SQLite integrity.

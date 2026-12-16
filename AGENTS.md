@@ -1,0 +1,13 @@
+# Mix Lab
+
+Use the skills in this checkout for project work. Workstation-wide copies may differ.
+For Mix Lab comparisons, read `skills/mix-critical-listening/SKILL.md` and
+`workflows/mix-lab.md`. Use the pinned Sounding.Board environment for offline
+analysis and the REAPER skill's configured interpreter for REAPER operations.
+
+Use `mixlab/superrack.py` and `external/waves-superrack-mcp` for the bridge.
+Older copies of the MCP script and instructions under `skills/superrack-session-files`
+may remain in local workspaces. Use that skill for session validation and file formats.
+
+Keep recordings, settings, session copies, listening keys, reports and taste calls
+in private run directories. A listening recommendation never authorizes a live change.

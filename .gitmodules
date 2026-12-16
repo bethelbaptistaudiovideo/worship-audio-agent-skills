@@ -1,0 +1,6 @@
+[submodule "external/Sounding.Board"]
+	path = external/Sounding.Board
+	url = https://github.com/bethelbaptistaudiovideo/Sounding.Board.git
+[submodule "external/waves-superrack-mcp"]
+	path = external/waves-superrack-mcp
+	url = https://github.com/bethelbaptistaudiovideo/waves-superrack-mcp.git

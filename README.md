@@ -4,6 +4,7 @@ AI-agent skills and helper tools for live worship audio: mix aimpoints, worship 
 
 ## Skills
 
+- `mix-critical-listening`: run blind, loudness-matched listening trials with Astra and compare the results with Sounding.Board measurements.
 - `band-sound-aimpoint`: define reference targets, style vocabulary, and taste-call calibration for worship mixes.
 - `live-worship-mix-engineering`: critique worship mix renders, diagnose weak points, and choose practical brand-neutral next moves.
 - `reaper-session-automation`: safely operate REAPER projects, tracks, FX chains, render settings, short snippet renders, render-window recovery, and host-verified REAPER Waves plugin `.xps` export/import attempts.
@@ -17,6 +18,7 @@ Boundary note: `waves-live-plugin-chains` owns portable Waves plugin-chain and `
 
 ## Workflows
 
+- [Mix Lab](workflows/mix-lab.md) connects these skills with the pinned Sounding.Board and Waves SuperRack MCP repositories. It includes a synthetic listening trial, local setup and verification.
 - [REAPER to SuperRack Iteration](workflows/reaper-to-superrack-iteration.md): how the skills work together to design Waves chains in REAPER, transfer them into SuperRack, and validate deployment state.
 - [Backlog](BACKLOG.md): future experiments and improvements that are not ready to become skill instructions yet.
 
