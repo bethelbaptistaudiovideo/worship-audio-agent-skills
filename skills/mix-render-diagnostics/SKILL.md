@@ -23,14 +23,14 @@ This skill does not own emotional target language or live-chain design. Translat
 6. Reject obvious failures before taste calls: clipping, static/crackle/hash, severe loudness drift, harshness, low-mid buildup, pumping, phase damage, mono collapse, or lost intelligibility.
 7. Do not learn mix-decision rules from any batch the user describes as static-y, crackly, corrupted, or horrible. Isolate the artifact source first.
 8. Use user taste calls and aimpoint profiles only after the render passes basic artifact, headroom, and non-silence checks.
-9. For candidate batches or repeated iterations, produce a scored run log. Each candidate needs gates, metric movement, aimpoint grade, confidence, grade reason, and next test.
+9. Log gates, changes relative to baseline, listening outcome, confidence and next test per candidate. Mark listening pending if the audio has not been heard.
 
 ## Workflow
 
 1. Define the evidence:
    - Source audio: dry source, raw stem, or prior/current mix render.
    - Candidate audio: one or more processed renders to compare.
-   - Reference audio: approved mix, target artist track, prior service render, or user-approved candidate.
+   - Start with the written goal. Include an approved reference excerpt only for hybrid or reference-driven trials.
    - Scope: vocal, band bus, drums, livestream, full mix, or another named target.
    - Sections: named timestamps for verse, chorus, bridge, loud section, sparse section, or problem phrase.
 
@@ -46,13 +46,13 @@ This skill does not own emotional target language or live-chain design. Translat
    - Use `scripts/reference_score.py --source bass` when comparing bass guitar candidates against a bass reference stem without human interaction; it covers loudness-matched spectrum, low-end ratios, note consistency, attack/body envelope, translation, mud, sub/headroom, compression/pumping, and an automated score. `scripts/bass_reference_score.py` remains as a compatibility wrapper.
    - Use `scripts/reference_score.py --source kick` when comparing kick drum candidates against a kick reference excerpt or a private kick-hit WAV extracted by `band-sound-aimpoint/scripts/extract_kick_aimpoint_from_drum_stem.py`.
    - For section-aware diagnostics, vocal masking, transient/punch, reverb/tail, stereo/mono, codec, or candidate report work, read `references/diagnostic-modules.md` and run `scripts/render_diagnostic_report.py`.
-   - Compare source, candidate, and reference with the metrics in `references/analysis-metrics.md`.
+   - Compare source, candidate and any optional audio anchor with the metrics in `references/analysis-metrics.md`.
    - For deeper reference/candidate descriptors, use `band-sound-aimpoint/scripts/analyze_reference_audio.py --essentia` when Essentia is available; otherwise rely on the existing librosa/LUFS fields.
 
 4. Decide:
    - In the Mix Lab checkout, use [mix-critical-listening](../mix-critical-listening/SKILL.md) for a blind pass on authorized excerpts before revealing the candidate settings or scores. Keep measured results and listening observations separate.
-   - Rank candidates by target-specific fit and reject objective failures first.
-   - Grade each real candidate pass on the active aimpoint's 0-100 scale, and include confidence plus the reason the score changed.
+   - Exclude technical failures. Keep confidence in the measurements distinct from confidence in a preference.
+   - Use a written goal by default. Report each audible dimension separately. A tie or inconclusive result can justify keeping the baseline. Use a reference score only as an optional diagnostic for an explicit audio match.
    - Explain metric movement in audible terms: louder/softer, brighter/darker, more/less low-mid cloud, more/less transient punch, wider/narrower, more/less tail buildup.
    - When a render fails, prescribe one concrete next test: reduce or bypass the suspected processor, render the same time range, and compare the same metrics again.
    - When a candidate passes objective checks but the choice is subjective, ask for a focused A/B taste call.
@@ -85,12 +85,14 @@ candidates:
         clipping: pass
         artifact_gate: pass
       notes: "Presence range closer to reference; 300 Hz remains elevated."
-      aimpoint_grade: 71
+      focus: lyric clarity
+      outcome: inconclusive
+      repeat_check: inconclusive
       confidence: medium
-      grade_reason: "Closer to the reference in presence and level stability, but low-mid buildup still masks the pocket."
+      observation: "At 0:08 the consonant is audible in both clips. The repeat was uncertain."
       movement: closer
       next_test: "Try 1.5 dB less 300 Hz in the processor chain and rerender chorus_1."
-    decision: keep_for_listening
+    decision: keep_baseline
 ```
 
 ## References

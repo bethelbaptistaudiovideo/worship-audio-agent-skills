@@ -1,17 +1,6 @@
 # Worship Mix Rubric
 
-Use this as a scorecard, not as a substitute for listening.
-
-## Default Weights
-
-- Lyric clarity: 25
-- Lead vocal emotional placement: 15
-- Vocal warmth/smoothness: 10
-- Band support and masking control: 15
-- Low-end support/control: 10
-- Drum energy and groove: 10
-- Chorus/section lift: 10
-- Fatigue/harshness/noise: 5
+Use these dimensions to choose a listening question for the written brief. Record the audible evidence and confidence separately for each tested dimension. Leave other dimensions open. Default to qualitative outcomes.
 
 For mono church deployment, raise lyric clarity and masking control before width/depth.
 
@@ -40,7 +29,7 @@ Weak signals:
 
 The vocal should feel like it is leading worship, not pasted onto the band and not swallowed by it.
 
-Score down when:
+Listen for these problems.
 
 - Vocal is technically audible but detached.
 - Tuning/compression draws attention.
@@ -51,14 +40,14 @@ Score down when:
 
 Live worship mixes often need expansion, dynamic EQ, and multiband control because multiple open mics and stage sources blur together.
 
-Score up when:
+Listen for these improvements.
 
 - Lead vocal has a clear lane without sounding gated.
 - BGVs support without smearing consonants.
 - Piano, acoustic, and keys have body without covering vocal warmth.
 - Drums add motion without cymbal wash hiding vocal presence.
 
-Score down when:
+Listen for these problems.
 
 - Expansion chops phrasing.
 - Compression raises bleed between phrases.
@@ -78,7 +67,7 @@ Common masking checks:
 
 For acoustic-leaning congregational worship, low end should support rather than dominate.
 
-Score down when:
+Listen for these problems.
 
 - Kick/bass blur together.
 - Low end disappears in quiet sections.
@@ -96,12 +85,6 @@ Check:
 - Clearer BGV support.
 - No harshness spike.
 
-## Grade Shape
+## Decision
 
-- `95-100`: excellent and aligned with the active aimpoint.
-- `90-94`: strong candidate; only small aimpoint adjustments remain.
-- `85-89`: usable but one meaningful weakness remains.
-- `75-84`: directionally okay, needs another engineering pass.
-- `<75`: not aligned with aimpoint or has technical failures.
-
-Never give a high score to a clipped render, a vocal-buried render, or a mix that conflicts with the active aimpoint or a confirmed preference rule from `band-sound-aimpoint`.
+Keep the baseline on a tie or inconclusive result. Check a provisional preference on another section and with the band. Reject technical failures and protect the user's confirmed preferences.

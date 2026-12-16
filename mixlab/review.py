@@ -46,7 +46,14 @@ def review(run: Path):
     key = json.loads((run / "private" / "key.json").read_text(encoding="utf-8"))
     if key["run_id"] != notes.run_id or key["question"] != manifest["question"]:
         raise ValueError("Wrong answer key or altered question")
+    # Older runs stored only a question. Both sides must agree for new runs.
+    if key.get("aimpoint") != manifest.get("aimpoint"):
+        raise ValueError("The listening aimpoint changed. Start a new run")
     mapping = key["labels"]
+    if labels != set(mapping) or manifest["reference"] != any(
+        s["role"] == "reference" for s in key["sources"]
+    ):
+        raise ValueError("The blind labels or reference changed. Start a new run")
     files = {**mapping, **({"Reference": -1} if manifest["reference"] else {})}
     for label, index in files.items():
         digest = hashlib.sha256((blind / f"{label}.wav").read_bytes()).hexdigest()
@@ -54,8 +61,13 @@ def review(run: Path):
             raise ValueError(f"Listening copy {label} changed. Start a new run")
     repeat = next([a, b] for a, b in combinations(mapping, 2) if mapping[a] == mapping[b])
     consistency = "inconclusive" if not pair else "pass" if pair == set(repeat) else "miss"
+    outcome = "inconclusive"
+    if consistency == "pass":
+        outcome = "provisional_preference" if notes.preferred else "tie"
     result = {
         "question": key["question"],
+        "aimpoint": key.get("aimpoint"),
+        "outcome": outcome,
         "review": notes.model_dump(mode="json"),
         "repeat": repeat,
         "repeat_check": consistency,

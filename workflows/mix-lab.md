@@ -8,6 +8,20 @@ Use a short, repeatable listening trial to decide what to change in REAPER. Soun
 
 Name the approved renders or the prepared run in the request. Codex should handle the steps below. The local preparation and review commands make no network requests. Native listening passes the selected audio to the active model in Codex. It uses no separate API key. Keep private recordings and licensed references local unless authorized for this use. Files in a run include source paths and measurements. Store them under the ignored `.mixlab/` directory or a private render drive.
 
+## Choose the listening goal
+
+Start with the user's words. Describe the role of the source, the quality to preserve and one audible tradeoff. For a natural worship lead, try the [short example brief](lead-vocal-brief.txt). Adapt it to the singer and confirmed local preferences. Keep names, settings, expected winners and personal history out of the listener text. The brief, focus and question go to the listener.
+
+| Mode | When to use it | What the listener hears |
+| --- | --- | --- |
+| `language-first` | Default without a reference. Judge the change against the written goal. | Randomized, matched clips with one hidden repeat |
+| `hybrid` | A brief plus an authorized excerpt for one trait. State what to borrow and what to ignore. | The anchor first, then the same blind procedure |
+| `reference-driven` | Explicitly match a comparable recording. Check source role, register and section. | The reference first, then the blind procedure |
+
+Use `--brief` for inline text or `--brief-file` for reusable UTF-8 text. Mix Lab stores a snapshot. When neither is supplied the required `--question` doubles as a short brief. Adding `--reference` selects hybrid with a brief or reference-driven with a question alone. Override with `--mode` if needed. Both audio modes require a reference. Language-first rejects one. Always supply an aligned baseline and at least one candidate.
+
+Write one `--focus` and a specific question per trial. For a vocal, assess warmth, quiet-word clarity, expression, level consistency, sibilance, singer identity and congregational fit independently as appropriate. Use a solo passage for diction and the band for placement. Keep the same brief across sections and check a contrasting section before recommending a setting.
+
 ## Prepare one phrase
 
 For a saved REAPER project, run `& .\external\Sounding.Board\.venv\Scripts\python.exe -m mixlab session 'path\to\mix.rpp'`. Sounding.Board reads mixer labels, media paths, named markers, folders and receives without opening the DAW. The output lists inferred buses and member track numbers starting at 1. Check routing notes against the actual sends and folder layout. Use a marker as a starting point and verify the exact phrase before rendering.
@@ -21,10 +35,11 @@ $py = '.\external\Sounding.Board\.venv\Scripts\python.exe'
 $run = '.mixlab/verse-01'
 & $py -m mixlab prepare $run --start 306 --baseline 'renders/current.wav' `
     --candidate 'renders/gentle.wav' --candidate 'renders/stronger.wav' `
+    --brief-file workflows/lead-vocal-brief.txt --focus 'Diction' `
     --question 'Which version keeps the consonants clear without sounding lispy?'
 ```
 
-`--start` records the source timeline offset in seconds. It does not trim the files. Add `--reference 'renders/target.wav'` for an audible anchor and a Sounding.Board comparison. Otherwise the baseline is the measurement reference. Use the same passage and change one control per test when diagnosing cause.
+`--start` records the source timeline offset in seconds. It does not trim the files. Language-first and hybrid retain Sounding.Board deltas relative to the baseline for diagnosis after listening. Only reference-driven produces a similarity scorecard against the target WAV. Technical similarity cannot establish a musical preference.
 
 The workflow checks signal integrity, mono cancellation, duplicate inputs and the existing static detector. Suspect sections stop the trial. Check the render and the suspect window, since the detector can flag a musical change. Listening copies use a common target of at most −18 LUFS with at least 1 dB of estimated true-peak headroom. The tool verifies the printed WAVs within 0.1 LU of the target. Originals remain untouched. Source reports describe original levels. The listening copies use compensated levels.
 
@@ -51,6 +66,8 @@ The listener fills in `notes.json` before opening `private/`. Preserve the run I
 ```
 
 Review validates the notes and WAV hashes and writes `review.json` once. It reveals the duplicate, source times and links to Sounding.Board HTML reports. The local `private/key.json` includes original measurements, comparison deltas, compensation, printed loudness and peak estimates. Read it only after the trial. A miss, tie or uncertainty calls for a new trial or human listening. One correct repeat can happen by chance. Keep the engineer's final taste call distinct from the reference score and the model's judgment.
+
+Review checks that the written goal is unchanged. It returns `inconclusive` for a missed or unknown repeat, `tie` for a correct repeat without a preference and `provisional_preference` for a correct repeat with a choice. Preserve the observation even when a preference cannot be trusted. Report what changed by ear, what was measured, what remains uncertain and one reversible test. No numerical taste grade is needed. Only the engineer can confirm a durable preference. If native listening is unavailable, leave the trial pending for a listener.
 
 ## Iterate and check a session copy
 

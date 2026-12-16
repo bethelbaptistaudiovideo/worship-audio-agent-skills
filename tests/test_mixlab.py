@@ -1,6 +1,8 @@
 import json
 import runpy
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +10,7 @@ import pytest
 import soundfile as sf
 
 from mixlab import BRIDGE
-from mixlab.__main__ import rpc
+from mixlab.__main__ import main, rpc
 from mixlab.demo import demo
 from mixlab.prepare import prepare, save
 from mixlab.review import review
@@ -29,7 +31,14 @@ def read(path):
 def test_blind_pack(trial):
     manifest = read(trial / "blind/manifest.json")
     key = read(trial / "private/key.json")
-    assert set(manifest) == {"run_id", "question", "labels", "duration", "reference"}
+    assert set(manifest) == {"run_id", "question", "labels", "duration", "reference", "aimpoint"}
+    assert (
+        manifest["aimpoint"]
+        == key["aimpoint"]
+        == {"mode": "language-first", "brief": manifest["question"]}
+    )
+    assert not manifest["reference"]
+    assert not (trial / "blind/Reference.wav").exists()
     assert sorted(manifest["labels"]) == list("ABC")
     assert set(key["labels"].values()) == {0, 1}
     assert len({p.read_bytes() for p in (trial / "blind").glob("*.wav")}) == 2
@@ -39,6 +48,8 @@ def test_blind_pack(trial):
         assert source["matched_dbtp"] <= -1
         assert (trial / "private" / source["report"]).is_file()
         assert source["comparison"]["reference_name"] == "Baseline"
+        assert "score" not in source["comparison"]
+        assert "Scorecard" not in (trial / "private" / source["report"]).read_text(encoding="utf8")
 
 
 def test_reference_and_aligned_stereo(tmp_path, trial):
@@ -50,10 +61,12 @@ def test_reference_and_aligned_stereo(tmp_path, trial):
     run = tmp_path / "test"
     manifest = prepare(run, paths[0], [paths[1]], "Check balance", trial.parent / "tone-1.wav", 45)
     assert manifest["reference"]
+    assert manifest["aimpoint"]["mode"] == "reference-driven"
     assert (run / "blind/Reference.wav").is_file()
     assert [p.read_bytes() for p in paths] == originals
     key = read(run / "private/key.json")
     assert key["sources"][0]["comparison"]["reference_name"] == "Reference"
+    assert "score" in key["sources"][0]["comparison"]
     assert key["start_seconds"] == 45
     with pytest.raises(ValueError, match="fresh run"):
         prepare(run, paths[0], [paths[1]], "Retry")
@@ -110,9 +123,135 @@ def test_review_once(tmp_path, trial, mode):
     save(run / "notes.json", notes)
     result = review(run)
     assert result["repeat_check"] == mode
+    assert result["outcome"] == ("provisional_preference" if mode == "pass" else "inconclusive")
     assert (result["decision"] == "human_review") == (mode == "pass")
     with pytest.raises(FileExistsError):
         review(run)
+
+
+def test_brief_reaches_listener_and_review(tmp_path, trial, monkeypatch):
+    brief = tmp_path / "private-name.txt"
+    brief.write_text(
+        "Warm vowels. Clear endings. Keep the singer’s phrasing.\n", encoding="utf-8-sig"
+    )
+    run = tmp_path / "run"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "mixlab",
+            "prepare",
+            str(run),
+            "--brief-file",
+            str(brief),
+            "--focus",
+            "Diction",
+            "--question",
+            "Which ending carries?",
+            "--baseline",
+            str(trial.parent / "tone-0.wav"),
+            "--candidate",
+            str(trial.parent / "tone-1.wav"),
+        ],
+    )
+    main()
+    manifest = read(run / "blind/manifest.json")
+    expected = {
+        "mode": "language-first",
+        "focus": "Diction",
+        "brief": brief.read_text(encoding="utf-8-sig").strip(),
+    }
+    assert manifest["aimpoint"] == expected
+    assert brief.name not in json.dumps(manifest)
+    notes = fill(run)
+    notes["preferred"] = None
+    mapping = read(run / "private/key.json")["labels"]
+    notes["matching_pair"] = next(
+        [a, b] for a in mapping for b in mapping if a != b and mapping[a] == mapping[b]
+    )
+    save(run / "notes.json", notes)
+    result = review(run)
+    assert result["aimpoint"] == expected
+    assert result["outcome"] == "tie"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node is optional for Python-only installs")
+def test_native_audition_shares_only_blind_prompt_and_clips(trial):
+    script = """
+      import {audition} from './mixlab/listen.mjs';
+      const log = [];
+      await audition({cwd: process.cwd(), write: x => log.push(x),
+        emitAudio: async x => log.push(x.startsWith('data:audio/wav;base64,UklG'))}, process.argv[1]);
+      console.log(JSON.stringify(log));
+    """
+    output = subprocess.check_output(
+        ["node", "--input-type=module", "-e", script, str(trial)], cwd=Path(__file__).parents[1]
+    )
+    manifest = read(trial / "blind/manifest.json")
+    assert json.loads(output) == [
+        {
+            "trial": manifest["run_id"],
+            "question": manifest["question"],
+            "aimpoint": manifest["aimpoint"],
+        },
+        "A",
+        True,
+        "B",
+        True,
+        "C",
+        True,
+    ]
+
+
+def test_hybrid_reference_is_audible_only(tmp_path, trial):
+    run = tmp_path / "trial"
+    base = trial.parent / "tone-0.wav"
+    manifest = prepare(
+        run,
+        base,
+        [trial.parent / "tone-1.wav"],
+        "How does the note end?",
+        reference=base,
+        brief="Listen for taper only.",
+    )
+    assert manifest["aimpoint"]["mode"] == "hybrid"
+    assert (run / "blind/Reference.wav").is_file()
+    for source in read(run / "private/key.json")["sources"]:
+        assert source["comparison"]["reference_name"] == "Baseline"
+        assert "score" not in source["comparison"]
+
+
+@pytest.mark.parametrize(
+    "options",
+    [
+        {"mode": "hybrid"},
+        {"mode": "reference-driven"},
+        {"brief": " "},
+        {"focus": " "},
+        {"mode": "unknown"},
+        {"mode": "language-first", "reference": Path("unwanted.wav")},
+    ],
+)
+def test_invalid_brief_stops_before_reading_audio(tmp_path, options):
+    with pytest.raises(ValueError):
+        prepare(tmp_path / "run", Path("missing.wav"), [Path("other.wav")], "Listen", **options)
+    assert not (tmp_path / "run").exists()
+
+
+def test_changed_brief_and_legacy_run(tmp_path, trial):
+    run = Path(shutil.copytree(trial, tmp_path / "run"))
+    save(run / "notes.json", fill(run))
+    manifest = read(run / "blind/manifest.json")
+    manifest["aimpoint"]["brief"] = "Changed goal"
+    save(run / "blind/manifest.json", manifest)
+    with pytest.raises(ValueError, match="aimpoint changed"):
+        review(run)
+    assert not (run / "review.json").exists()
+    for path in (run / "blind/manifest.json", run / "private/key.json"):
+        data = read(path)
+        del data["aimpoint"]
+        save(path, data)
+    assert review(run)["aimpoint"] is None
 
 
 def test_integrity_and_incomplete_notes(tmp_path, trial):

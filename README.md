@@ -5,7 +5,7 @@ AI-agent skills and helper tools for live worship audio: mix aimpoints, worship 
 ## Skills
 
 - `mix-critical-listening`: run blind, loudness-matched listening trials with Astra and compare the results with Sounding.Board measurements.
-- `band-sound-aimpoint`: define reference targets, style vocabulary, and taste-call calibration for worship mixes.
+- `band-sound-aimpoint`: describe the desired sound in plain language, choose optional audio references and record local listening preferences.
 - `live-worship-mix-engineering`: critique worship mix renders, diagnose weak points, and choose practical brand-neutral next moves.
 - `reaper-session-automation`: safely operate REAPER projects, tracks, FX chains, render settings, short snippet renders, render-window recovery, and host-verified REAPER Waves plugin `.xps` export/import attempts.
 - `waves-live-plugin-chains`: choose source-specific live-safe Waves plugin chains for SuperRack SoundGrid/Performer, or for LV1/REAPER-staged chains that must transfer safely to SuperRack, including portable Waves `.xps` preset/chain transfer planning.
@@ -17,6 +17,8 @@ AI-agent skills and helper tools for live worship audio: mix aimpoints, worship 
 Boundary note: `waves-live-plugin-chains` owns portable Waves plugin-chain and `.xps` transfer intent; `reaper-session-automation` owns DAW/session operations and live REAPER execution; `superrack-session-files` owns SuperRack `.sprk`/rack-preset validation; `mix-render-diagnostics` starts after trustworthy audio files or stems exist.
 
 ## Workflows
+
+Start with [a written sound brief](workflows/lead-vocal-brief.txt) and [a blind listening question](workflows/mix-lab.md#choose-the-listening-goal). Astra listens to level-matched versions of the same performance. A target WAV is optional. Sounding.Board checks the audio and helps explain audible changes after the reveal.
 
 - [Mix Lab](workflows/mix-lab.md) connects these skills with the pinned Sounding.Board and Waves SuperRack MCP repositories. It includes a synthetic listening trial, local setup and verification.
 - [Headless Waves rendering](workflows/headless-waves.md) prints short mono comparisons with the installed Waves VST3 plugins. Includes a JSON recipe and an optional test with licensed plugins.

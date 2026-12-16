@@ -31,11 +31,11 @@ For isolated WAV comparisons that need no REAPER project state, check the [headl
 14. While shoulder-surfing plugin settings, avoid exhaustive formatted-value searches on every parameter. Use known or locally calibrated normalized mappings for routine moves, verify only the important displayed values, and keep visible pauses short enough for the user to follow without waiting through busywork.
 15. Separate plugin discovery from mix iteration. Loading plugins, checking whether they instantiate, or cycling through default inserts is discovery only; do not count it as a mix pass.
 16. Count a plugin iteration only when it has a stated audible goal, a deliberate chain/settings change, a verified render or session-state artifact, and a short comparison note.
-17. When the user asks to iterate toward an aimpoint, every counted REAPER pass must include or hand off enough evidence for an aimpoint grade. If no grade can be produced, label the pass as setup, discovery, or render-only.
+17. For each REAPER pass, hand off aligned renders, the written goal and a listening question. Mark listening pending until heard. Setup and discovery alone do not establish an audible result.
 18. Before rendering, state the render source being used: real target track, selected track/stem, selected item, master mix, or disposable staging track. Match the source to the task instead of reusing the last successful render helper by habit.
 19. Default to the real target track for plugin edits and source-specific iteration when it passes a raw-control render. Use disposable staging tracks only as an explicit fallback, and state why the real track path could not be trusted.
 20. For imported/live-capture projects, or any project/track that has previously produced a silent render from a valid source file, proactively refresh the target audio take source before the first raw-control render instead of waiting for another silent-render failure.
-21. For multi-pass iteration, show a compact reviewer-facing thought log for each counted pass so the human can follow the goal, change, evidence, gates, grade, reasoning, and next move.
+21. For multi-pass iteration, provide a short run log with the goal, change, verification, listening outcome, confidence and next test.
 22. After an iteration chooses a keeper chain, remove rejected audition plugins from the target track instead of leaving them bypassed. Keep a disabled plugin only when it has a stated future-use reason, such as a live failover or explicit A/B request, and report that reason.
 23. Treat temporary loop/time selections as borrowed state. After the final render in a run, restore the previous user selection if one existed; otherwise clear the temporary selection.
 24. Keep bulky renders, private projects, and exported commercial plugin presets outside public skill folders and repos.
@@ -56,7 +56,7 @@ For isolated WAV comparisons that need no REAPER project state, check the [headl
    - For track or FX edits, identify exact track index and plugin display names from REAPER's installed FX cache or current session.
    - If probing plugin availability, label the work as discovery, capture exact plugin names/parameter lists, and remove or bypass trial inserts that are not part of the chosen chain.
    - Before claiming an iteration, list the intended chain, the parameter or preset changes from the previous pass, and the evidence that will be rendered or inspected.
-   - Before multi-pass Waves plugin iteration, ask `waves-live-plugin-chains` for a source-specific candidate palette and include topology variety unless the user explicitly asks for refinement only. Prior approved/exported/native chains for the same source are evidence anchors, not taste defaults; import, verify, render, and score at least one early when available, or state why none applies.
+   - Before multi-pass Waves plugin iteration, ask `waves-live-plugin-chains` for a source-specific candidate palette and include topology variety unless the user explicitly asks for refinement only. Prior approved/exported/native chains for the same source are evidence anchors, not taste defaults; import, verify, render, and audition at least one early when available, or state why none applies.
    - For render work, read `references/reaper-render-safety.md` before starting.
    - For REAPER-to-SuperRack artifacts, read `references/reaper-superrack-transfer.md` before exporting or interpreting Waves state.
    - For Waves `.xps` work, ask `waves-live-plugin-chains` to identify the artifact shape and transfer intent. Use this skill for live REAPER export/import attempts, and `superrack-session-files` only for SuperRack-specific `.sprk` or rack-chain validation.
@@ -73,7 +73,7 @@ For isolated WAV comparisons that need no REAPER project state, check the [headl
    - When importing a Waves plugin `.xps` back into REAPER, first validate that it is a single-plugin preset rather than a SuperRack rack-chain preset.
    - Prefer the native Waves UI import path when the plugin window is visible or can be safely focused: add/focus the Waves plugin, drag the `.xps` file from Explorer onto the Waves plugin UI, then verify formatted REAPER values or an exported round-trip before rendering. This is usually easier to automate than the menu path because Waves' OpenGL UI hides internal menu items from Windows UI Automation.
    - If drag/drop is unavailable, use the Waves preset browser/menu path: open the Waves preset menu, choose `Load -> Preset File`, select the `.xps`, then verify formatted values.
-   - When the user asks to compare or iterate against an existing `.xps` chain, do not reconstruct it by hand first. Use native import when available, verify the loaded state, render the same comparison section, and score it as a real candidate before spending passes on new manual settings.
+   - When the user asks to compare or iterate against an existing `.xps` chain, do not reconstruct it by hand first. Use native import when available, verify the loaded state, render the same comparison section, and audition it as a real candidate before spending passes on new manual settings.
    - Use `scripts/apply_waves_xps_to_reaper.py --dry-run` before mutating the session when using automation. If native UI import is not available, use the helper's `auto` mapped import for supported Waves plugins such as F6/F6-RTA, RComp, and SSL EV2.
    - If REAPER accepts a `vst_chunk` write but formatted values do not change, report the import as unverified/failed and use native Waves UI import or a plugin-specific exposed-parameter mapping before rendering. Do not retry the same chunk path repeatedly.
    - Do not spend a shoulder-surfed iteration binary-searching every parameter to exact display values. Calibrate a small mapping when needed, set routine values directly, and verify the handful of controls that matter musically.
@@ -97,8 +97,8 @@ For isolated WAV comparisons that need no REAPER project state, check the [headl
 
 5. Handoff:
    - Return concise session facts: project path, target track, FX chain, settings changed, render path, and any REAPER warnings.
-   - For iteration requests, state the winning iteration explicitly in the summary before or after the per-pass logs: winner id/name, grade, and whether it was applied to the target track.
-   - For iteration requests, include a run-log row for each counted pass: iteration id, audible goal, changed plugins/parameters, plugin focus/visibility status, render section/path, verification gates, and grade/status. Prefer this reviewer-facing shape for each pass:
+   - Summarize any provisional choice, tie or inconclusive result and whether the user authorized applying a change.
+   - For iteration requests, include a run-log row for each counted pass: iteration id, audible goal, changed plugins/parameters, plugin focus/visibility status, render section/path, verification gates, and listening outcome. Prefer this reviewer-facing shape for each pass:
 
 ```text
 Iteration 2
@@ -107,12 +107,12 @@ Change: F6 cut 180 Hz -2.0 dB; RComp 3:1, slower release
 Focus: F6 visible, RComp visible
 Render: bass_check_02 = 142.500-147.500s
 Gates: duration pass, non-silent pass, clipping pass, popup closed, selection restored/cleared
-Aimpoint grade: 68/100, medium confidence
+Outcome — bass notes separate more clearly, medium confidence pending a full-band check
 Why: low-mid cloud improved, but attack is still soft and level jumps on chorus push
 Next: add gentler leveling before EQ; avoid more low-end boost
 ```
 
-   - Also state final FX-chain cleanup and final loop/time selection cleanup status. Use `grade_pending` only when audio judgment is explicitly being handed to another skill or the user.
+   - Report final FX-chain cleanup and the state of the loop and time selection. Flag any pending listening explicitly.
    - Send rendered WAV comparison and artifact analysis to `mix-render-diagnostics`.
    - Send live Waves chain design to `waves-live-plugin-chains`.
    - Send approved SuperRack `.sprk` inspection or patching to `superrack-session-files`.

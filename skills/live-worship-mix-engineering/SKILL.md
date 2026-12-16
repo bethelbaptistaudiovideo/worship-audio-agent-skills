@@ -28,7 +28,7 @@ Taste-call intake, interpretation, and durable preference logging belong to `ban
 2. Diagnose the current section: dynamics, tonality, mono/center stability, vocal-to-band relationship, routing path, and capture/system context.
 3. Name the audible problem concretely before choosing a tool: "lead vocal sits behind piano body," "chorus limiter ducks on kick/bass," "room mics smear stream consonants."
 4. Choose the lowest-risk move: cleanup first, control second, polish third.
-5. If comparing candidates, loudness-match, use `references/section-analysis.md` and `references/rubric.md`, and apply only the winner.
+5. For comparisons, use a written brief, loudness matching and blind listening. Consult `references/section-analysis.md` and `references/rubric.md` for audible questions. Allow ties or uncertainty. Keep the existing mix until a change is approved.
 
 ## Routing Map
 

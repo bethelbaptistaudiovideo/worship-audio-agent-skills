@@ -28,8 +28,8 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
 7. Mark high-latency AI cleanup, heavy restoration, mastering, or analysis plugins as broadcast-only/verify-first unless official Waves data says they are suitable for the target live path.
 8. Treat installed plugins as candidates, not automatic recommendations.
 9. Do not count a plugin as tested just because it loaded with default settings. A useful candidate needs a source-specific role, deliberate starting settings or preset choice, and evidence from the same comparison section.
-10. For multi-pass chain iteration, define what would improve the aimpoint grade before choosing settings, then require a score or `grade_pending` after the candidate is rendered.
-11. Before multi-pass Waves iteration, build a source-specific candidate palette. Treat prior approved/exported/native chains for the same source as evidence anchors, not taste defaults: import them faithfully, score/listen against the active user aimpoint, and let the evidence decide. Include at least one such prior chain early when available, plus at least one alternate topology unless the user explicitly asks for refinement only.
+10. Start with a written goal. State the audible change and what must be preserved. After rendering, record a qualitative outcome per focus, or listening pending if unheard. Only reference-driven matching calls for a similarity scorecard.
+11. Before multi-pass Waves iteration, build a source-specific candidate palette. Treat prior approved/exported/native chains for the same source as evidence anchors, not taste defaults: import them faithfully, listen against the active user aimpoint, and let the evidence decide. Include at least one such prior chain early when available, plus at least one alternate topology unless the user explicitly asks for refinement only.
 12. Loudness-match insert/bypass and candidate renders before ranking.
 13. Reject clipping, crackle, hash, pumping, obvious tuning artifacts, over-expanded phrases, or lost lyric intelligibility before asking for taste.
 14. Use this skill for Waves `.xps` shape, chain, compatibility, and transfer planning. Switch to `reaper-session-automation` for live REAPER export/import execution, and to `superrack-session-files` for `.sprk` patching or SuperRack-specific session/rack validation.
@@ -52,7 +52,7 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
 3. Build a candidate palette for iteration:
    - Read `references/source-candidate-palettes.md` for the source type.
    - Read `references/musical-palette-expansion-sources.md` when the task asks for broader exploration, 10+ passes, or a less familiar source/plugin family.
-   - Check for prior approved/exported/native chains or presets for the same source. These are hypotheses with provenance, not recommendations. Include the strongest relevant prior chain early, import it faithfully, and score it against the active aimpoint; if it does not apply, state why.
+   - Check for prior approved/exported/native chains or presets for the same source. These are hypotheses with provenance, not recommendations. Include the strongest relevant prior chain early, import it faithfully, and audition it against the active aimpoint; if it does not apply, state why.
    - For 5-pass iterations, include topology variety: raw/current baseline, prior exported/native chain anchor when available, clean utility chain, alternate dynamics or color/channel-strip chain, and keeper refinement.
    - For 10-20 pass iterations, broaden into a plugin-family shootout before narrowing.
    - Name the audible hypothesis for each topology, not only the plugin list.
@@ -63,7 +63,7 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
    - Add ambience or width only after lyric clarity and mono translation survive.
    - If any proposed plugin fails the SuperRack/latency gate, replace it or label it as a verified-only exception.
    - Include the first intentional settings to try, not only plugin names.
-   - For each candidate, state the expected grade movement: what should score higher if the move works, and what tradeoff could lower the score.
+   - For each candidate, describe what the listener should hear if the change works and which side effect would rule it out. Keep plugin names and settings out of the blind brief.
 
 5. Document transfer constraints:
    - Host: SuperRack SoundGrid or SuperRack Performer. LV1/REAPER references are acceptable only when the same chain is expected to transfer to SuperRack.
@@ -75,7 +75,7 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
 6. Plan `.xps` transfer when needed:
    - Read `references/waves-xps-transfer.md`.
    - Identify whether the artifact is a single-plugin preset or a SuperRack rack-chain preset.
-   - When prior `.xps` chains are available for the same source, plan them as scored anchor candidates before inventing many new variants.
+   - When prior `.xps` chains are available for the same source, plan them as comparison anchors before inventing many new variants.
    - For rack-chain `.xps` files that must be auditioned in REAPER, extract embedded plugin presets first, then hand the resulting plugin `.xps` files to `reaper-session-automation`.
    - For approved REAPER chains that must leave REAPER, hand live export execution to `reaper-session-automation` and inspect the resulting `.xps` shape here before SuperRack validation.
    - Require host-specific verification after import. Do not treat `.xps` existence or API acceptance as proof that plugin state is active.

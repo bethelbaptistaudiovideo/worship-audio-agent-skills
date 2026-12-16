@@ -1,4 +1,4 @@
 interface:
   display_name: "Band Sound Aimpoint"
-  short_description: "Define reference targets and taste calibration."
-  default_prompt: "Use the band sound aimpoint to compare band or bus renders against reference tracks, describe the desired style and feel, preserve deployment-local taste memory, and guide mix decisions toward that target."
+  short_description: "Write sound briefs and calibrate listening preferences."
+  default_prompt: "Use $band-sound-aimpoint to describe the desired sound, define an audible test, choose optional reference audio and keep confirmed preferences local."

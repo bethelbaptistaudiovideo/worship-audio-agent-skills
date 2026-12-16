@@ -48,7 +48,7 @@ Use this after `superrack-live-eligibility-gate.md`. The truth gate answers whet
    - plugin families and order if visible in the target StudioVerse/StudioRack instance,
    - musical hypothesis to test.
 4. Reject or downgrade patterns that depend on studio-only processors, full/lookahead modes, stereo widening, mastering loudness, aggressive distortion, unsupported components, or genre effects that fight the worship aimpoint.
-5. Convert surviving patterns into one or two controlled candidates, then render and grade them like any other pass.
+5. Convert surviving patterns into one or two controlled candidates, then render and audition them like any other pass.
 
 StudioVerse-derived candidate log shape:
 

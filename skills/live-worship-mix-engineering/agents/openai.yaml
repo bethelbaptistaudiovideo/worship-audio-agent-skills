@@ -1,4 +1,4 @@
 interface:
   display_name: "Live Worship Mix Engineering"
   short_description: "Critique and improve live worship mixes."
-  default_prompt: "Use live worship mix engineering judgment to diagnose worship mix renders, grade section-level strengths and weaknesses, and translate aimpoints and metrics into practical console/DAW-neutral next moves. Defer taste-call interpretation and preference memory to band-sound-aimpoint."
+  default_prompt: "Use live worship mix engineering judgment to diagnose worship mix renders, describe section-level strengths and weaknesses, and translate aimpoints and metrics into practical console/DAW-neutral next moves. Defer taste-call interpretation and preference memory to band-sound-aimpoint."

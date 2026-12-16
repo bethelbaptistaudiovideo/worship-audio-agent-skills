@@ -13,7 +13,25 @@ Mined from public sources:
 
 Profile the reference as a set of observations, not a score. The same tonal balance can be excellent for one style family and wrong for another.
 
-## Required Fields
+## Written profile
+
+Start with a private listening brief. A short text file works directly with Mix Lab's `--brief-file`. Keep file paths, candidate names, plugin settings, meters, prior results and personal taste history outside the listener text. Store these details separately in the run log as needed.
+
+```yaml
+mode: language-first
+deployment: livestream
+source: lead vocal
+section: quiet verse
+brief: Keep the voice warm and the last words easy to follow. Leave room for a natural breath.
+focus: intelligibility
+question: Do the last two words carry through the drop in level?
+```
+
+Save one outcome per focus, with a time, audible event, repeat result, confidence and next test. Keep untested qualities open. Store confirmed preferences separately from observations.
+
+## Optional audio profile
+
+For hybrid or reference-driven listening, add a private audio profile for each anchor. In hybrid mode name the single feature being borrowed. In reference-driven mode specify which sections and sources can reasonably be matched.
 
 ```yaml
 aimpoint_profile:

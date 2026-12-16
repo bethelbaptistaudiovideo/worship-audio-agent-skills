@@ -20,7 +20,7 @@ This workflow is strongest when the goal is to compare tone, dynamics, intelligi
 
 ## Preferred Loop
 
-1. Define the target: source, mix goal, reference, target bus or rack, and constraints such as latency or volunteer safety.
+1. Write the target sound, source, destination and constraints such as latency or volunteer safety. Include a reference only when it serves a named listening goal.
 2. Pick a conservative Waves chain with `waves-live-plugin-chains`, using only plugins and topology that SuperRack can run live.
 3. Stage the candidate in REAPER with `reaper-session-automation`, keeping the chain serial and disabling ReaInsert or live hardware effects during offline renders.
 4. Render controlled snippets: raw baseline, known-good baseline, then candidate sections such as sparse verse, dense chorus, and late-service energy.

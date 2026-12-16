@@ -109,7 +109,16 @@ def main():
     pack.add_argument("run", type=Path)
     pack.add_argument("--baseline", type=Path, required=True)
     pack.add_argument("--candidate", type=Path, required=True, action="append", dest="candidates")
-    pack.add_argument("--reference", type=Path)
+    brief = pack.add_mutually_exclusive_group()
+    brief.add_argument("--brief", help="Blind-safe description of the desired sound")
+    brief.add_argument("--brief-file", type=Path, help="Reusable UTF-8 text brief for the listener")
+    pack.add_argument("--focus", help="One quality to assess, e.g. lyric clarity")
+    pack.add_argument(
+        "--mode",
+        choices=["language-first", "hybrid", "reference-driven"],
+        help="Inferred from the brief and optional reference when omitted",
+    )
+    pack.add_argument("--reference", type=Path, help="Optional authorized audio anchor")
     pack.add_argument(
         "--stems",
         action="append",
@@ -143,6 +152,9 @@ def main():
     elif action == "prepare":
         from .prepare import prepare
 
+        brief_file = args.pop("brief_file")
+        if brief_file is not None:
+            args["brief"] = brief_file.read_text(encoding="utf-8-sig")
         result = prepare(**args)
     elif action == "review":
         from .review import review

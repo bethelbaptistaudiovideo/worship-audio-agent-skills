@@ -1,13 +1,13 @@
 ---
 name: band-sound-aimpoint
-description: Define, analyze, calibrate, and apply a target sound for church band mixes using reference tracks, user taste calls, and worship style vocabulary. Use when comparing band, livestream, vocal, drum, or full-mix renders against a desired style/feel; creating mix aimpoints; describing tonal balance, dynamics, arrangement density, worship-band aesthetic, congregational clarity, reference-track matching, taste preferences, emotional mix goals, or plugin-chain decisions against a known target.
+description: Write language-first sound briefs for worship vocals, instruments, buses and full mixes. Use for musical targets, optional reference tracks, critical listening questions, calibration, taste feedback, and comparing candidates for congregational clarity and expression.
 ---
 
 # Band Sound Aimpoint
 
 ## Purpose
 
-Use this skill to keep mix decisions anchored to a named musical target instead of isolated plugin tweaks. Combine subjective language, reference-track evidence, objective metrics, and deployment-local taste history so Codex can make better engineering recommendations.
+Describe the desired sound in plain language first. Use blind listening to assess the result, measurement to investigate it and local taste history to guide the next test. Bring in a recording only when it serves a specific purpose.
 
 This skill owns taste calls: asking for them, interpreting them, resolving conflicts with references, and converting repeated reactions into deployment-local calibration rules. Other audio skills may consume an aimpoint or preference rule from this skill, but they should not maintain their own taste-call memory.
 
@@ -20,18 +20,20 @@ This skill owns taste calls: asking for them, interpreting them, resolving confl
 5. Preserve congregational priorities: lyric intelligibility, stable lead vocal, supportive band energy, and low fatigue matter more than record-polish alone.
 6. Use copyrighted reference audio only for private analysis. Do not copy it into skill folders or generated deliverables.
 7. Treat user taste calls as stronger calibration than public reference matching when they conflict.
-8. When the user asks to iterate toward an aimpoint, require a per-pass aimpoint grade with confidence, reason, and next move. Do not let ungraded plugin changes count as aimpoint iteration.
+8. Start with a written brief. For each pass record the listening focus, what was heard, confidence, tradeoff and next move. Allow ties, inconclusive checks and pending listening. Never require a numerical taste grade.
 9. Convert repeated user reactions into durable rules in a deployment-local taste-call log kept outside public skill repositories.
 10. Classify the style family before recommending a target: natural congregational, acoustic/folk, modern arena, ambient/spontaneous, track-heavy pop, gospel-influenced, or hybrid.
 11. Keep objective profile fields separate from value judgments; a bright/wide/compressed reference may be correct for one style and wrong for another.
 
 ## Workflow
 
-1. Identify the aimpoint:
-   - Reference track path(s).
+1. Identify the aimpoint. Use the user's own words and any confirmed preferences for this source and deployment. Translate an artist name into audible qualities. Write a short, reusable, blind-safe brief and a single listening question. Choose one mode.
+   - **Language-first** is the default. A target WAV is optional. Compare the same performance under different treatments. A baseline is the starting point for measuring change.
+   - **Hybrid** uses a written goal with an authorized excerpt for a named trait such as consonant separation. State which aspects to ignore, such as an effects tail or singer identity.
+   - **Reference-driven** fits an explicit request to match an approved comparable recording. Match source role, section, register and loudness. A full mix is unsuitable as a single-channel tonal target.
    - Target section(s): full chorus, down verse, bridge, outro, or whole track.
    - Desired application: livestream mix, vocal bus, band bus, drum bus, mains, or rehearsal/studio render.
-   - Reference role: primary sound target, secondary feature target, translation check, or negative reference.
+   - If using audio, record its path, authorization, exact section, limitations and role privately. The listener receives only the goal, prompt and approved clips.
 
 2. Build a qualitative profile:
    - Energy: restrained, driving, intimate, celebratory, wide, dry, roomy, polished, raw.
@@ -41,18 +43,18 @@ This skill owns taste calls: asking for them, interpreting them, resolving confl
    - Top-end stance: smooth, airy, bright, aggressive, dark.
    - Style family and arrangement density.
 
-3. Analyze the reference:
+3. When reference audio is part of the task, analyze it for its declared role. Skip this step for language-first trials.
    - Use `scripts/analyze_reference_audio.py` for loudness, peak/RMS, crest factor, section-level energy, and broad frequency bands.
    - Add `--essentia` when Essentia Python bindings are available and tonal/rhythm/spectral descriptors would help compare the aimpoint.
-   - Save or update a reference profile in `references/`.
+   - Save the profile in a private deployment or run folder.
 
 4. Compare the candidate render:
    - Use the same kind of section from a trustworthy REAPER render, stem, or other source.
-   - Loudness-match the candidate render to the reference before judging tone.
-   - Compare broad bands and dynamics, then write an engineering interpretation.
+   - Loudness-match the baseline, candidates and any optional audio anchor before judging tone.
+   - After blind listening, use broad bands and dynamics to investigate specific audible events.
    - For bass-guitar stem aimpoints against a chosen reference, use `mix-render-diagnostics/scripts/reference_score.py --source bass` when the user wants no-human automated test points beyond section matching.
    - For kick-drum aimpoints where the reference is a full drum-kit stem, first use `scripts/extract_kick_aimpoint_from_drum_stem.py` to create a private kick-hit profile and optional extracted WAV, then use `mix-render-diagnostics/scripts/reference_score.py --source kick` for iteration scoring.
-   - For iteration batches, assign an `aimpoint_grade` on a 0-100 scale, a confidence level, a one-sentence reason, and whether it moved closer, farther, or stayed flat versus the prior pass.
+   - Follow the listening outcomes below. Keep the gain-matched listening result separate from source-level measurements.
 
 5. Turn analysis into moves:
    - Recommend small, reversible changes first.
@@ -88,24 +90,15 @@ Record taste calls as:
 
 Do not let render metrics overrule a confirmed taste rule unless the render has an objective failure such as clipping, artifacts, lost intelligibility, mono collapse, or unsafe delivery headroom.
 
-## Aimpoint Iteration Grade
+## Listening outcomes
 
-For any multi-pass request using words such as "iterate," "try N times," "get closer," "candidate batch," or "toward the aimpoint," keep a compact score for every real pass:
+For vocals consider warmth, intelligibility, dynamic consistency, expression, sibilance and fatigue, singer identity and congregational fit separately. Select only the dimensions this passage can test. Use a separate question for each important tradeoff. Evaluate placement and singability with the band.
 
-```yaml
-iteration: 3
-target: Bass Guitar
-section: chorus_1 142.5-147.5s
-aimpoint_grade: 71
-confidence: medium
-movement: closer
-reason: "Low-mid cloud improved and bass supports the downbeat better, but note attack still feels too soft."
-next_move: "Keep the EQ cut; try slightly faster compression release and rerender the same section."
-```
+Use `mix-critical-listening` to hear the audio before opening measurements. A timestamped finding can survive an uncertain preference. A missed or unidentified repeat leaves the comparison inconclusive. A correct repeat supports a tie or a provisional preference for human review. One hit can be chance. Check another phrase and the mix before recommending a change.
 
-Use a 0-100 grade where `100` means the pass fully serves the active aimpoint for the evaluated scope. Prefer whole numbers unless a decimal is genuinely useful. Anchor scores roughly as: `90-100` excellent/near-target, `80-89` strong, `70-79` usable but clearly improvable, `60-69` noticeably off, and below `60` a poor fit or failed pass.
+Record each pass in the private log. For example, “Quiet endings, verse at 0:08. Both takes keep the final word audible. Repeat uncertain. Low confidence. Keep the current setting and check the next entrance.” When audio is unavailable, record listening pending. Never infer a preference from measurements alone.
 
-Use `low` confidence when the grade is based only on metrics or session-state evidence. Use `medium` or `high` only when trustworthy audio, a reference/baseline, and either listening notes or strong diagnostic evidence support the call.
+Only a user's response can establish a taste call. Preserve their words and scope. Reuse confirmed preferences on later trials and mark inferred goals as provisional.
 
 ## Calibration Sources
 
@@ -120,7 +113,7 @@ Use the user's direct taste calls for the church's acceptable vocal level, BGV b
 - Read `references/congregational-arrangement-aimpoints.md` when the target depends on singability, team size, multitracks/stems, key/tempo, or arrangement density.
 - Read `references/aimpoint-profile-schema.md` when creating or updating a reusable reference profile.
 - Read `references/worship-mix-hierarchy-examples.md` when turning a style target into practical vocal/band/BGV/low-end priorities.
-- Read or update `references/aimpoint-vocabulary.md` when the user describes taste preferences.
+- Consult `references/aimpoint-vocabulary.md` for descriptive language. Record personal phrasing in the private taste log.
 - Read `references/training-intake.md` when deciding whether outside material is useful for aimpoint calibration or whether the question requires a user taste call.
 - Keep private reference profiles, purchased-stem notes, and deployment-specific taste logs outside public repos; include only sanitized schemas or public summaries here.
 - Keep copyrighted reference audio and purchased stem analysis out of public repos unless the analysis is intentionally licensed for sharing.

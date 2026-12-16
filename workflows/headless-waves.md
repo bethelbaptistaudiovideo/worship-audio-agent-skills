@@ -27,7 +27,7 @@ Run from the checkout root. Put an approved dry WAV at `.mixlab/take.wav` or sup
 $py = '.\external\Sounding.Board\.venv\Scripts\python.exe'
 & $py -m mixlab render .mixlab/render-01 --source .mixlab/take.wav --recipe mixlab/mono-example.json
 if ($LASTEXITCODE -ne 0) { throw 'Check the renderer error before preparing a trial.' }
-& $py -m mixlab prepare .mixlab/listen-01 --start 1 --baseline .mixlab/render-01/baseline.wav --candidate .mixlab/render-01/more-control.wav --question 'Which take keeps the quiet words clear without bringing up the breaths?'
+& $py -m mixlab prepare .mixlab/listen-01 --start 1 --baseline .mixlab/render-01/baseline.wav --candidate .mixlab/render-01/more-control.wav --brief-file workflows/lead-vocal-brief.txt --focus 'Natural dynamics' --question 'Which take keeps the quiet words clear without bringing up the breaths?'
 ```
 
 The example assumes the file starts at project time zero. Set `prepare --start` to the actual project time of the excerpt. Follow the [blind listening procedure](mix-lab.md#listen-before-revealing) after preparation. Keep the rendered audio, reports and personal recipes in an ignored private folder. All WAVs are unnormalized until listening preparation.

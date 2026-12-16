@@ -127,6 +127,28 @@ def stem_sets(stems, paths, clips, candidate_count, topology):
     return analyses
 
 
+def listening_brief(question, reference, mode, brief, focus):
+    """Resolve the listening contract before reading files or creating a run."""
+    if mode is None:
+        mode = "language-first"
+        if reference is not None:
+            mode = "hybrid" if brief is not None else "reference-driven"
+    if mode not in {"language-first", "hybrid", "reference-driven"}:
+        raise ValueError("Unknown listening mode")
+    if mode == "language-first" and reference is not None:
+        raise ValueError("Omit --reference for language-first listening or use hybrid mode")
+    if mode != "language-first" and reference is None:
+        raise ValueError(f"{mode} listening requires --reference")
+    if brief is not None and not brief.strip():
+        raise ValueError("The listening brief cannot be blank")
+    if focus is not None and not focus.strip():
+        raise ValueError("The listening focus cannot be blank")
+    result = {"mode": mode, "brief": (brief or question).strip()}
+    if focus is not None:
+        result["focus"] = focus.strip()
+    return result
+
+
 def prepare(
     run: Path,
     baseline: Path,
@@ -136,6 +158,10 @@ def prepare(
     start: float = 0,
     stems: list[tuple[str, str]] | None = None,
     topology: Path | None = None,
+    *,
+    brief: str | None = None,
+    focus: str | None = None,
+    mode: str | None = None,
 ):
     if run.exists():
         raise ValueError(f"Choose a fresh run directory. {run} already exists")
@@ -146,6 +172,7 @@ def prepare(
         or start < 0
     ):
         raise ValueError("Supply a listening question, nonnegative start and 1–6 candidates")
+    aimpoint = listening_brief(question, reference, mode, brief, focus)
     paths = [p.resolve() for p in [baseline, *candidates]]
     if reference:
         paths.append(reference.resolve())
@@ -171,9 +198,11 @@ def prepare(
     order.append(rng.choice(order))
     rng.shuffle(order)
     mapping = {chr(65 + i): n for i, n in enumerate(order)}
-    target_id = len(paths) - 1 if reference else 0
+    # In hybrid mode the anchor illustrates a trait, not a whole-file metric target.
+    match_audio = aimpoint["mode"] == "reference-driven"
+    target_id = len(paths) - 1 if match_audio else 0
     ref = ReferenceProfile(
-        name="Reference" if reference else "Baseline",
+        name="Reference" if match_audio else "Baseline",
         source_path=paths[target_id],
         metrics=clips[target_id][1],
     )
@@ -195,7 +224,11 @@ def prepare(
         )
         comparison = ReferenceComparator().compare(analysis, library)
         report = private / f"source-{i}.html"
-        HtmlReportGenerator().generate(analysis, comparison, library, report)
+        # Keep baseline deltas and bus estimates private. A similarity score
+        # against the starting point cannot evaluate a written goal.
+        HtmlReportGenerator().generate(
+            analysis, comparison if match_audio else None, library if match_audio else None, report
+        )
         if i in grouped:
             save(private / f"source-{i}.analysis.json", analysis.model_dump(mode="json"))
         labels = [k for k, n in mapping.items() if n == i] or ["Reference"]
@@ -207,7 +240,9 @@ def prepare(
                 role=role,
                 path=str(paths[i]),
                 metrics=metrics.model_dump(mode="json"),
-                comparison=comparison.model_dump(mode="json"),
+                comparison=comparison.model_dump(
+                    mode="json", exclude=None if match_audio else {"score"}
+                ),
                 bus_analysis=f"source-{i}.analysis.json" if i in grouped else None,
                 report=report.name,
                 gate="PASS",
@@ -228,6 +263,7 @@ def prepare(
             start_seconds=start,
             target_lufs=target,
             question=question,
+            aimpoint=aimpoint,
         ),
     )
     notes = dict(
@@ -248,6 +284,7 @@ def prepare(
         labels=list(mapping),
         duration=clips[0][1].duration_seconds,
         reference=bool(reference),
+        aimpoint=aimpoint,
     )
     save(blind / "manifest.json", manifest)
     return manifest

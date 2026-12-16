@@ -72,7 +72,7 @@ For bass guitar against a reference stem, use `scripts/reference_score.py --sour
 - Mud penalty for excess `160-300 Hz` and `300-700 Hz` after loudness matching.
 - Sub/headroom risk for excess `20-40 Hz`, poor peak headroom, or low-end growth without useful read.
 - Compression/pumping proxy from crest-factor loss and short-window RMS over-stability.
-- A candidate-reference score on a 0-100 scale plus warnings that can feed the aimpoint grade.
+- An optional candidate-reference similarity metric and warnings for explicit audio matching. Judge the audible result separately.
 
 For kick drum against a kick reference excerpt or extracted kick-hit montage, use `scripts/reference_score.py --source kick`. If the user provides only a full drum-kit stem as the target, ask `band-sound-aimpoint/scripts/extract_kick_aimpoint_from_drum_stem.py` to create a private kick-hit reference WAV first. The score should include:
 
@@ -81,7 +81,7 @@ For kick drum against a kick reference excerpt or extracted kick-hit montage, us
 - Attack/read ratio: `2-5 kHz / 60-120 Hz`, with hash checked against useful attack.
 - Attack/body envelope and crest factor so clipped, over-flattened, or too-spiky candidates are rejected.
 - Peak/headroom gates before taste calls.
-- A candidate-reference score on a 0-100 scale plus warnings that can feed the aimpoint grade.
+- An optional candidate-reference similarity metric and warnings for explicit audio matching. Judge the audible result separately.
 
 ## Ranking Guidance
 
