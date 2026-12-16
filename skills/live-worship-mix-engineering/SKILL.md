@@ -24,7 +24,7 @@ Taste-call intake, interpretation, and durable preference logging belong to `ban
 
 ## Decision Loop
 
-For Mix Lab use [rule-based iteration](../../workflows/mix-lab.md#rule-based-iteration). Start from the complete requested performance and prioritize up to three audible issues. Explain why each rule applies and what would disprove the diagnosis. Reassess after each pass. Leave expressive differences alone when they support the brief.
+For Mix Lab use [rule-based iteration](../../workflows/mix-lab.md#rule-based-iteration). For a new vocal chain follow the [ordered vocal build](references/vocal-engineering.md#ordered-vocal-build). When troubleshooting an existing mix, prioritize up to three audible issues. Explain why each rule applies and what would disprove the diagnosis. Reassess after each pass. Leave expressive differences alone when they support the brief.
 
 1. State the aimpoint and deployment path in plain language.
 2. Diagnose the current section: dynamics, tonality, mono/center stability, vocal-to-band relationship, routing path, and capture/system context.

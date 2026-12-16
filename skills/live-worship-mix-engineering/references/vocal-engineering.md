@@ -7,9 +7,29 @@ Start with the person trying to sing along. Can they find the melody, understand
 These are our engineering notes from a selective review of Worship Sound Guy’s *Sunday Vocal Formula*. The course teaches listening priorities, signal flow and processing roles. The tables below are Mix Lab’s applications. The IDs identify our checks. Each section names the teaching that informed it. No member content or local files are required to use the guide.
 
 1. Identify the lead, the section and the listening path. Use the dry mic, processed channel and actual destination where available. Limit conclusions to what you can hear there.
-2. Find the first point where a specific word or note changes for the worse. Choose up to three issues that affect participation or musical expression. Skip irrelevant checks.
+2. For a fresh vocal chain follow the ordered build below. For troubleshooting, find the first point where a specific word or note changes for the worse and prioritize up to three issues.
 3. Record the rule ID, evidence, expected benefit and reason to undo the move in the private pass record. Keep the same windows, input level and measurement point when comparing versions.
 4. Give the blind listener one plain question, such as “Which version makes the word after the big note easier to follow?” Keep the diagnosis and numbers out of the trial. After reveal, check a contrasting passage and keep the baseline if the evidence is uncertain.
+
+## Ordered vocal build
+
+Start from the dry recording. Keep existing chains unchanged for comparison. Listen to a quiet line, a strong note and the next entrance. Reserve another passage for a final check.
+
+The course’s *Vocal Processing Chains Diagram* shows two examples. The simpler one uses filtering and corrective EQ, a compressor and a plate effect. The expanded one places spill control and de-essing before fast peak control and slower leveling, with selective dynamic EQ and optional pitch treatment afterward. The following walkthrough is our application of those examples and the signal flow lessons. Its numbers give the evaluation order. V01–V40 are lookup IDs.
+
+| Step | Listen and check | Decision before continuing |
+|---|---|---|
+| 1. Source and gain · V01–V05 | Identify the lead and output path. Check dry diction, mic distance, input level and the strongest peak. | Resolve capture and routing faults first. Record any headroom or source limitation processing cannot repair. |
+| 2. Filtering and corrective EQ · V07–V12, V14 | Listen across registers for rumble, broad buildup or a persistent tonal imbalance. | Keep only corrections that preserve warmth and diction. Reserve intermittent problems for step 7. |
+| 3. Spill · V06 | Compare pauses with soft beginnings and endings. | If attenuation helps, verify that the room does not surge back or clip the next entrance. |
+| 4. Sibilance · V13 | Separate sharp consonants from bright vowels and cymbal spill. | Test de-essing only on a confirmed issue. Check the following vowel for damage. |
+| 5. Peak control · V16–V19 | Check the loudest syllables, initial consonants and recovery into the next word. | Try one compressor if needed. Add a dedicated fast stage only for a distinct peak problem. |
+| 6. Phrase leveling · V20 | Compare quiet words with sustained singing after peak control. | If one compressor already works, skip the second. If whole lines still drift, test slower leveling and preserve the chorus lift. |
+| 7. Remaining issues · V15, V34 | Revisit occasional resonances and recheck sibilance after compression. | Adjust the earlier stage if it caused the issue. Test dynamic EQ only where needed. Leave pitch processing off unless requested. |
+| 8. Space and blend · V21–V33, V35–V39 | When the assignment includes those paths, check the effect return, group, band and listening position. | For a solo channel, mark these deferred. Keep ambience and other channels out of the insert comparison. |
+| 9. Whole result · V40 | Listen through the selected passages, then compare the completed chain blind against the saved benchmarks at matched loudness. | Check the reserved passage. Record remaining uncertainty and keep deployment separate. |
+
+For each step record **keep, bypass, revisit or deferred**, with the reason, relevant measurement and audible result. A clean stage can pass unchanged. A missing measurement stays unknown. Compare proposed changes against the last accepted version, then feed that accepted result into the next step. If an earlier adjustment changes what a later detector receives, repeat the affected checks. A tie leaves that stage unchanged and the walkthrough continues.
 
 ## What the numbers mean
 

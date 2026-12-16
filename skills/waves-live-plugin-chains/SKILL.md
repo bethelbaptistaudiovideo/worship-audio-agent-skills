@@ -36,7 +36,7 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
 
 ## Chain Decision Flow
 
-For vocals consult [Vocal engineering](../live-worship-mix-engineering/references/vocal-engineering.md) before choosing processors. Translate the symptom into a processing role. Frequency neighborhoods and gain-reduction examples alone do not establish plugin settings.
+For new vocal chains use the [ordered vocal build](../live-worship-mix-engineering/references/vocal-engineering.md#ordered-vocal-build). Evaluate each stage using the accepted output of preceding stages. Keep saved chains separate as benchmarks. Translate the symptom into a processing role. Frequency neighborhoods and gain-reduction examples alone do not establish plugin settings.
 
 For Mix Lab follow [rule-based iteration](../../workflows/mix-lab.md#rule-based-iteration). Keep the saved chain as an anchor and name the audible reason to change each stage. Verify actual controller readback and measure the relevant behavior where possible. Keep the smallest change supported by listening and a contrasting check. If the result is unclear, revisit the cause before adding processing.
 
