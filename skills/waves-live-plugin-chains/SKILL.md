@@ -36,6 +36,8 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
 
 ## Chain Decision Flow
 
+For Mix Lab follow [rule-based iteration](../../workflows/mix-lab.md#rule-based-iteration). Keep the saved chain as an anchor and name the audible reason to change each stage. Verify actual controller readback and measure the relevant behavior where possible. Keep the smallest change supported by listening and a contrasting check. If the result is unclear, revisit the cause before adding processing.
+
 1. Start from the diagnosis:
    - Vocal buried, sharp, inconsistent, processed, or distant.
    - Band cloudy, small, masking, or not lifting.

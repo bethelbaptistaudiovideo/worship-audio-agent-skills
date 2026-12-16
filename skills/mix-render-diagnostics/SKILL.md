@@ -15,6 +15,10 @@ This skill does not own emotional target language or live-chain design. Translat
 
 ## Operating Rules
 
+For Mix Lab use the [private pass record](../../workflows/mix-lab.md#private-pass-record). Compare before and after at the same signal point and timestamps on unnormalized audio. Record meter type, units and window. Keep listening compensation separate.
+
+For compression, prefer direct gain-reduction metering for the relevant stage on both strong and quiet phrases. A threshold, output peak or whole-chain loudness difference cannot establish gain reduction. If the meter is unavailable, mark it unknown. An isolated, aligned stage comparison with known makeup gain can estimate level change. Label the estimate and check the next syllable by ear.
+
 1. Treat input renders, references, and stems as read-only evidence.
 2. Match gain before judging tone. Record input loudness, output loudness, peak headroom, and compensation used.
 3. Treat metrics as gates and proxies, not aesthetic scores. Report what changed, what failed, and the next reversible test to run.

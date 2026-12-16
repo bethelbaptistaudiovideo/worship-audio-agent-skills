@@ -24,6 +24,8 @@ Taste-call intake, interpretation, and durable preference logging belong to `ban
 
 ## Decision Loop
 
+For Mix Lab use [rule-based iteration](../../workflows/mix-lab.md#rule-based-iteration). Start from the complete requested performance and prioritize up to three audible issues. Explain why each rule applies and what would disprove the diagnosis. Reassess after each pass. Leave expressive differences alone when they support the brief.
+
 1. State the aimpoint and deployment path in plain language.
 2. Diagnose the current section: dynamics, tonality, mono/center stability, vocal-to-band relationship, routing path, and capture/system context.
 3. Name the audible problem concretely before choosing a tool: "lead vocal sits behind piano body," "chorus limiter ducks on kick/bass," "room mics smear stream consonants."
@@ -37,6 +39,7 @@ Taste-call intake, interpretation, and durable preference logging belong to `ban
 - Render diagnostics, artifact gates, codec/true-peak/crest/mid-side evidence: use `mix-render-diagnostics`.
 - Waves/SuperRack-compatible plugin choices: use `waves-live-plugin-chains`; `.sprk` or `.xps` inspection/patching: use `superrack-session-files`.
 - Common vocal, band, drum, effects, gate, or master next moves: read `references/next-move-map.md`.
+- When planning a vocal test or reviewing a revealed result in Mix Lab, consult `.mixlab/guidance/vocals.md` at the checkout root if present. Treat local suggestions as hypotheses. Select one that fits the symptom and output path. Keep diagnoses, settings and source notes out of the blind listening pass.
 - Scoring, ranking, or "what is weak?": read `references/rubric.md`, `references/section-analysis.md`, and `references/analysis-blind-spots.md`.
 - Source capture, mic technique, spill, feedback, inconsistent tone, or hollow speech: read `references/source-capture-and-intelligibility.md`.
 - Stream path, room mics, audience mics, FOH/matrix/broadcast workflow, or online translation: read `references/livestream-translation-playbook.md`.

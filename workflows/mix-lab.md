@@ -1,6 +1,25 @@
 # Mix Lab
 
-Use a short, repeatable listening trial to decide what to change in REAPER. Sounding.Board measures the renders, Astra listens to the clips, and the engineer decides which change to keep. SuperRack inspection checks the resulting session separately.
+Use the musical goal and engineering rules to plan each pass. Sounding.Board measures renders, Astra listens blind, and the engineer decides what to keep. This applies to headless channel work and full mixes. SuperRack verification stays separate.
+
+## Rule-based iteration
+
+1. **Listen in context.** Write the brief first. Listen across the requested channel or mix, including quiet and strong sections. Name the quality to preserve. For a full mix, identify what most affects the song before isolating a track. Keep a solo assignment scoped to that channel.
+2. **Choose applicable rules.** Consult the engineering skill and any local guidance. For vocals use `.mixlab/guidance/vocals.md` and its source notes when available. Check capture and gain, tone, consonants, dynamics, spill and transitions as relevant. Distinguish documented limits, contextual examples and ear-only criteria. Leave unsupported targets unknown. A reference recording is optional and should answer a specific question.
+3. **Diagnose before adjusting.** Rank up to three audible issues by musical importance. Zero is valid. For each, name the passage, plausible cause, alternative explanation and evidence that would distinguish them. Measure the original path before any listening normalization. Use the same time windows and signal points after each change. Record missing measurements explicitly.
+4. **Test a change.** Start with the highest priority. Make a reversible adjustment with a predicted benefit and a specific reason to undo it. For a coherent mix pass, related moves can travel together. Attribute results to the whole pass until a separate test isolates the cause. Render, check integrity and remeasure. Preserve the original and the last accepted version.
+5. **Listen blind.** Use the written brief and one audible question below. Keep the rule, settings, meter readings, expected result and key private. Compare against the current baseline at matched loudness, then check a contrasting passage. An existing blind trial goes straight to listening without opening the technical log.
+6. **Decide and reassess.** After reveal, compare listening notes with the measurements and the undo condition. A number alone cannot establish a musical improvement. Preserve the baseline on a tie, missed repeat or uncertainty. If a symptom persists, revisit the diagnosis before changing another setting. Reassess the whole requested scope after each pass. Stop when the brief is met, further benefit is unreliable or the next diagnosis needs evidence you lack. Record remaining uncertainties and any human decision separately.
+
+### Private pass record
+
+Keep this record in the private run directory, separate from the blind manifest and listener notes. Use one row per issue and append the conclusion after reveal.
+
+| Priority and passage | Rule and source | What I hear and possible causes | Measurement point, units and baseline | Test and undo condition | Remeasurement | Blind outcome and contrast | Decision and next step |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+For example, if the word after a loud note disappears, compare the dry and processed syllables with the held vowel. Check compressor recovery if the problem appears after processing. If the dip already exists at the mic, investigate delivery or distance. Ask the listener only whether the following word is easier to follow.
 
 ## Ask Codex for a trial
 
