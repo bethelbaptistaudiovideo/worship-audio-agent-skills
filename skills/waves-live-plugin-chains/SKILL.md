@@ -11,6 +11,12 @@ Use this skill as the Waves-specific plugin decision and portable preset-transfe
 
 Keep `live-worship-mix-engineering` Waves-neutral. Use this skill only after the user says Waves, SuperRack, LV1/SuperRack, or a Waves plugin is available or desired.
 
+## Choose the rendering host
+
+For isolated 48 kHz mono WAVs, check the [headless Waves workflow](../../workflows/headless-waves.md) and use `mixlab render` when the local WaveShell and all requested components are supported. Keep the source, recipe and report private. Confirm the displayed controls and compensated length, then use `mixlab prepare` and blind listening. Treat missing plugins or failed renders as blocked tests. Do not label a simulation as Waves output.
+
+Use REAPER for native preset import, stereo sources, automation, routing, external sidechains and full-band verification. Recheck the selected chain in its destination host before transfer. A successful offline render alone does not establish live compatibility or authorization.
+
 ## Operating Rules
 
 1. Define the audible problem before naming a plugin.

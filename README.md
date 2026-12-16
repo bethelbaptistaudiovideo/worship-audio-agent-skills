@@ -19,6 +19,7 @@ Boundary note: `waves-live-plugin-chains` owns portable Waves plugin-chain and `
 ## Workflows
 
 - [Mix Lab](workflows/mix-lab.md) connects these skills with the pinned Sounding.Board and Waves SuperRack MCP repositories. It includes a synthetic listening trial, local setup and verification.
+- [Headless Waves rendering](workflows/headless-waves.md) prints short mono comparisons with the installed Waves VST3 plugins. Includes a JSON recipe and an optional test with licensed plugins.
 - [REAPER to SuperRack Iteration](workflows/reaper-to-superrack-iteration.md): how the skills work together to design Waves chains in REAPER, transfer them into SuperRack, and validate deployment state.
 - [Backlog](BACKLOG.md): future experiments and improvements that are not ready to become skill instructions yet.
 

@@ -99,6 +99,12 @@ def main():
     cmds.add_parser(
         "session", help="Read track names, media and markers from a REAPER project"
     ).add_argument("project", type=Path)
+    batch = cmds.add_parser(
+        "render", help="Render 48 kHz mono WAV variants with local Waves VST3 plugins"
+    )
+    batch.add_argument("run", type=Path, help="New private output folder")
+    batch.add_argument("--source", type=Path, required=True, help="Dry mono WAV")
+    batch.add_argument("--recipe", type=Path, required=True, help="JSON chain and variants")
     pack = cmds.add_parser("prepare", help="Prepare a blind trial from aligned WAV excerpts")
     pack.add_argument("run", type=Path)
     pack.add_argument("--baseline", type=Path, required=True)
@@ -130,6 +136,10 @@ def main():
         from .session import session
 
         result = session(**args)
+    elif action == "render":
+        from .render import render
+
+        result = render(**args)
     elif action == "prepare":
         from .prepare import prepare
 

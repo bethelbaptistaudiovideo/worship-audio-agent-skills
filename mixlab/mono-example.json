@@ -1,0 +1,19 @@
+{
+  "start": 1,
+  "seconds": 5,
+  "preroll": 1,
+  "chain": [
+    {
+      "name": "F6-RTA Mono",
+      "settings": {"HPF On/Off": "On", "HPF Freq": 75}
+    },
+    {
+      "name": "RVox Mono",
+      "settings": {"Gate": "-Inf dB", "Compression": -8, "Gain": -8}
+    }
+  ],
+  "variants": {
+    "baseline": {},
+    "more-control": {"RVox Mono": {"Compression": -12}}
+  }
+}

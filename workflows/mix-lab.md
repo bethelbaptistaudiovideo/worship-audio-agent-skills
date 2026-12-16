@@ -12,7 +12,9 @@ Name the approved renders or the prepared run in the request. Codex should handl
 
 For a saved REAPER project, run `& .\external\Sounding.Board\.venv\Scripts\python.exe -m mixlab session 'path\to\mix.rpp'`. Sounding.Board reads mixer labels, media paths, named markers, folders and receives without opening the DAW. The output lists inferred buses and member track numbers starting at 1. Check routing notes against the actual sends and folder layout. Use a marker as a starting point and verify the exact phrase before rendering.
 
-Use the [REAPER workflow](reaper-to-superrack-iteration.md) to print a known-good baseline and one to six alternatives. Verify identical time bounds, playback alignment, track FX and routing. Use a fresh directory for every section. The tool accepts mono or stereo WAV excerpts of 1–60 seconds. The compared renders must have the same frame count, channel count and sample rate. A separate reference can be a comparable phrase from another recording.
+For an isolated 48 kHz mono WAV and supported plugins, use [headless Waves rendering](headless-waves.md) to print a baseline and variants. Use the [REAPER workflow](reaper-to-superrack-iteration.md) for session routing, stereo, automation, other plugins and full-mix confirmation. Keep the source file offset distinct from the project time passed to `prepare --start`.
+
+Compare one known-good baseline and one to six alternatives. Verify identical time bounds, playback alignment, track FX and routing. Use a fresh directory for every section. The listening tool accepts mono or stereo WAV excerpts of 1–60 seconds. The compared renders must have the same frame count, channel count and sample rate. A separate reference can be a comparable phrase from another recording.
 
 ```powershell
 $py = '.\external\Sounding.Board\.venv\Scripts\python.exe'

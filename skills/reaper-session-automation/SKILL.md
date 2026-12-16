@@ -11,6 +11,8 @@ Use this skill as the REAPER host-adapter layer. It owns safe REAPER operations:
 
 This skill does not judge whether a mix sounds good. Once a trustworthy WAV, stem, screenshot, preset export, or project-state report exists, hand the audio-evidence interpretation to `mix-render-diagnostics`, `live-worship-mix-engineering`, `band-sound-aimpoint`, or `waves-live-plugin-chains` as appropriate.
 
+For isolated WAV comparisons that need no REAPER project state, check the [headless Waves workflow](../../workflows/headless-waves.md) first. Use the project-local offline Python for `mixlab render`. Return to this skill for project routing, native preset work and full-mix validation.
+
 ## Operating Rules
 
 1. Treat REAPER as live session state. Inspect before mutating, and preserve unrelated user changes.

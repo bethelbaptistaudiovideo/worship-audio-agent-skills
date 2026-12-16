@@ -4,6 +4,9 @@ Use the skills in this checkout for project work. Workstation-wide copies may di
 For Mix Lab comparisons, read `skills/mix-critical-listening/SKILL.md` and
 `workflows/mix-lab.md`. Use the pinned Sounding.Board environment for offline
 analysis and the REAPER skill's configured interpreter for REAPER operations.
+For supported dry mono WAVs, use the pinned environment and
+[`mixlab render`](workflows/headless-waves.md) to test Waves settings offline.
+Keep full-session routing, host presets and final in-mix checks in REAPER.
 
 Use `mixlab/superrack.py` and `external/waves-superrack-mcp` for the bridge.
 Older copies of the MCP script and instructions under `skills/superrack-session-files`
