@@ -64,6 +64,8 @@ After the engineer selects the chain, follow the [transfer checklist](reaper-to-
 
 Check integrity, warnings, plugin order, active bypass, sidechains, latency and snapshot recall against the intended chain. Inspection does not import presets, recall snapshots or modify live state. The adapter uses newline-delimited stdio and supports explicit offline session paths, including Windows paths containing a hash sign.
 
+The project adapter loads the server from [the pinned bridge repository](../external/waves-superrack-mcp/docs/superrack-mcp.md). If that checkout is missing, run `git submodule update --init external/waves-superrack-mcp` from the project root and repeat `mixlab doctor`. Keep local copies of older server scripts outside the active skills.
+
 ## Set up another Windows checkout
 
 Run from the repository root with Git access to both submodules, Python 3.12 and uv installed.

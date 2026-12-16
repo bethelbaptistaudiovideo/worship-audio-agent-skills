@@ -19,6 +19,10 @@ Portable visual notes learned from SuperRack Performer screenshots. Treat rack n
 - Visible plugin order in the rack should match `plug.slot` order in the database after accounting for zero-based database slots versus one-based UI/log wording.
 - When a screenshot and database disagree, verify whether the screenshot is showing Active state, a stored snapshot, a different rack layer, or an unsaved current-state change.
 
+## Controller setup
+
+Use the [bridge's controller notes](../../../external/waves-superrack-mcp/docs/superrack-ui.md#setup--controllers-view) for controller status and visual cues. A selected port alone does not confirm connectivity. Verify the current screen before interpreting a control or slot.
+
 ## F6-RTA Visual Cues
 
 - A flat EQ line is expected when static gain is `0`; dynamic ducking is not visible as a static EQ curve.

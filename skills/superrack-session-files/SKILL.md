@@ -70,6 +70,17 @@ Use `scripts/inspect_xps.py` to inspect SuperRack-specific rack-chain details in
 & "<python>" scripts/inspect_xps.py "<path-to-rack-preset.xps>"
 ```
 
+## Mix Lab session inspection
+
+From the project root, use the [Mix Lab setup](../../workflows/mix-lab.md#set-up-another-windows-checkout) and its pinned Python to inspect a saved session copy.
+
+```powershell
+& $py -m mixlab doctor
+& $py -m mixlab inspect 'D:\Sessions\review-copy.sprk' --rack 'Vocal'
+```
+
+The project adapter loads the [pinned SuperRack bridge](../../external/waves-superrack-mcp/docs/superrack-mcp.md). Keep server code and controller guidance in that repository. Saved-file inspection is read-only. It does not authorize live control, preference changes or session reloads.
+
 ## Analysis Checklist
 
 When reviewing a session, distinguish:

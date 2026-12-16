@@ -131,6 +131,16 @@ def test_integrity_and_incomplete_notes(tmp_path, trial):
     assert not (run / "review.json").exists()
 
 
+def test_missing_bridge_never_loads_a_stale_copy(tmp_path, monkeypatch):
+    (tmp_path / "superrack_mcp_server.py").write_text(
+        "raise AssertionError('loaded a stray MCP server')\n", encoding="utf-8"
+    )
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.setattr("mixlab.BRIDGE", tmp_path / "missing" / "superrack_mcp_server.py")
+    with pytest.raises(SystemExit, match="git submodule update --init"):
+        runpy.run_module("mixlab.superrack")
+
+
 def test_mcp_on_saved_copy(tmp_path):
     fixture = runpy.run_path(str(BRIDGE.parents[1] / "tests/test_superrack_mcp_server.py"))
     session = tmp_path / "test #1.sprk"

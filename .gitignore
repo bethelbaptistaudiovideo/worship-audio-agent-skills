@@ -35,6 +35,11 @@ local-waves-plugin-inventory.json
 superrack-live-probe/
 superrack-*.png
 
+# Generated demo videos, voiceovers and workflow graphics
+/video-demo/
+/video-demo-v2/
+/graphics/live-worship-ai-workflow*.png
+
 # OS/editor noise
 .DS_Store
 Thumbs.db

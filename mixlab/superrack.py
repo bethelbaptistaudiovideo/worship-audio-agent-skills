@@ -4,12 +4,30 @@ import json
 import sqlite3
 import sys
 from dataclasses import replace
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
-sys.path.insert(
-    0, str(Path(__file__).resolve().parents[1] / "external" / "waves-superrack-mcp" / "scripts")
-)
-import superrack_mcp_server as bridge  # noqa: E402
+if not __package__:  # Codex launches this file directly, including from other directories.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from mixlab import BRIDGE  # noqa: E402
+
+
+def load_bridge(path):
+    """Load only the submodule file, even if another server is on PYTHONPATH."""
+    if not path.is_file():
+        raise SystemExit(
+            "Missing SuperRack bridge. Run git submodule update --init external/waves-superrack-mcp"
+        )
+    spec = spec_from_file_location("_mixlab_superrack_bridge", path)
+    module = module_from_spec(spec)
+    # Dataclasses in the bridge look up their defining module during import.
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+bridge = load_bridge(BRIDGE)
 
 
 def connect_readonly(path):
