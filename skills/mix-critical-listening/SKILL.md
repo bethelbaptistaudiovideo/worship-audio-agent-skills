@@ -7,6 +7,8 @@ description: Audition worship mix renders with GPT-6.3 Astra in Mix Lab. Use for
 
 Read the [Mix Lab workflow](../../workflows/mix-lab.md) for commands. Work from the checkout root.
 
+Follow [vocal decision authority](../../workflows/mix-lab.md#vocal-decision-authority) for vocals. Astra judges the audible result independently. Leave the choice of processing to the engineering pass and the final preference to the engineer.
+
 Engineering rules guide planning and post-reveal review. During a prepared blind trial use only the listening brief, question and authorized clips. After reveal, return to the [private pass record](../../workflows/mix-lab.md#private-pass-record) and explain whether the predicted benefit was audible and what tradeoff remained.
 
 1. Start with a short written brief and one audible question. Default to language-first. Use hybrid for one trait from a comparable authorized anchor, or reference-driven for an explicit audio match. Match the same phrase across renders. For de-essing, compare the consonant with the vowel immediately after it.

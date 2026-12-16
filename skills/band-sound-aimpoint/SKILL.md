@@ -13,6 +13,8 @@ This skill owns taste calls: asking for them, interpreting them, resolving confl
 
 ## Operating Rules
 
+For vocals follow [vocal decision authority](../../workflows/mix-lab.md#vocal-decision-authority). Capture the engineer’s brief and confirmed preferences. Keep artist examples and style references scoped to the requested trait. Defer processing choices to the WSG vocal guide unless the engineer directs otherwise.
+
 1. Treat references as aimpoints, not templates to clone exactly.
 2. Separate the musical goal from the measurement: name the feel first, then use metrics to check whether a candidate moved toward or away from it.
 3. Loudness-match before judging tonal balance.

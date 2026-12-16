@@ -2,6 +2,22 @@
 
 Use the musical goal and engineering rules to plan each pass. Sounding.Board measures renders, Astra listens blind, and the engineer decides what to keep. This applies to headless channel work and full mixes. SuperRack verification stays separate.
 
+## Vocal decision authority
+
+For vocal work, use the [Sunday Vocal Formula guide](../skills/live-worship-mix-engineering/references/vocal-engineering.md) as the sole default engineering approach. It captures our application of Worship Sound Guy (WSG) teaching. This policy covers fresh chains, troubleshooting and vocal decisions within a mix. Other instruments retain their own methods.
+
+| Role | Responsibility |
+|---|---|
+| Engineer | Sets the goal, can explicitly choose a different approach and decides what to keep. Honor confirmed preferences within their scope. Live changes still require separate authorization. |
+| WSG vocal guide | Determines which issue to investigate, the processing role and the order of checks. Record the applicable rule and passage in the private log. |
+| Waves and host skills | Implement the selected role, verify settings, compatibility and routing, and preserve reversibility. Retain all technical safety checks. |
+| Sounding.Board and diagnostics | Check integrity and measure changes. Flag missing evidence. No metric or similarity score selects a preferred sound. |
+| Astra | Listen blind to the authorized clips against the written brief. Report audible differences and uncertainty. Keep the engineering rationale out of the listening pass. |
+
+When instructions conflict, use this division of roles. Skip generic plugin surveys, prescribed numbers of variants and alternative teaching frameworks unless the engineer requests them. Saved presets and reference audio can supply comparisons. They do not dictate a new vocal chain. If the guide lacks a relevant principle, state the gap and preserve the baseline. Label any proposed extension separately for the engineer to consider.
+
+For example, a sharp line might suggest a de-esser in a generic troubleshooting chart. Check whether the sound persists on the vowel (V12 or V15) or occurs only on the consonant (V13) before choosing the processor. After reveal, reconsider the diagnosis if the change met a meter target but hurt the lyric.
+
 ## Rule-based iteration
 
 1. **Listen in context.** Write the brief first. Listen across the requested channel or mix, including quiet and strong sections. Name the quality to preserve. For a full mix, identify what most affects the song before isolating a track. Keep a solo assignment scoped to that channel.

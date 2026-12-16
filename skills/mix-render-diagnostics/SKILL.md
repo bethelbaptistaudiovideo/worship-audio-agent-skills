@@ -15,6 +15,8 @@ This skill does not own emotional target language or live-chain design. Translat
 
 ## Operating Rules
 
+For vocals follow [vocal decision authority](../../workflows/mix-lab.md#vocal-decision-authority). Report integrity, measurements and uncertainty against the chosen WSG check. Refer musical decisions back to the engineering guide and the engineer.
+
 For vocal measurements, use the [vocal engineering guide](../live-worship-mix-engineering/references/vocal-engineering.md#what-the-numbers-mean) to choose windows for consonants, vowels, quiet words and spill. Keep contextual examples out of automated pass criteria.
 
 For Mix Lab use the [private pass record](../../workflows/mix-lab.md#private-pass-record). Compare before and after at the same signal point and timestamps on unnormalized audio. Record meter type, units and window. Keep listening compensation separate.

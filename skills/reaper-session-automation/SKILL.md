@@ -56,7 +56,8 @@ For isolated WAV comparisons that need no REAPER project state, check the [headl
    - For track or FX edits, identify exact track index and plugin display names from REAPER's installed FX cache or current session.
    - If probing plugin availability, label the work as discovery, capture exact plugin names/parameter lists, and remove or bypass trial inserts that are not part of the chosen chain.
    - Before claiming an iteration, list the intended chain, the parameter or preset changes from the previous pass, and the evidence that will be rendered or inspected.
-   - Before multi-pass Waves plugin iteration, ask `waves-live-plugin-chains` for a source-specific candidate palette and include topology variety unless the user explicitly asks for refinement only. Prior approved/exported/native chains for the same source are evidence anchors, not taste defaults; import, verify, render, and audition at least one early when available, or state why none applies.
+   - For vocal work follow [vocal decision authority](../../workflows/mix-lab.md#vocal-decision-authority). Stage the WSG-guided test, preserve the dry input and retain prior chains for comparison. Skip mandatory topology variety.
+   - For other multi-pass Waves work, ask `waves-live-plugin-chains` for a source-specific candidate palette and include topology variety unless the user explicitly asks for refinement only. Import, verify, render and audition a prior chain early when available, or state why none applies.
    - For render work, read `references/reaper-render-safety.md` before starting.
    - For REAPER-to-SuperRack artifacts, read `references/reaper-superrack-transfer.md` before exporting or interpreting Waves state.
    - For Waves `.xps` work, ask `waves-live-plugin-chains` to identify the artifact shape and transfer intent. Use this skill for live REAPER export/import attempts, and `superrack-session-files` only for SuperRack-specific `.sprk` or rack-chain validation.

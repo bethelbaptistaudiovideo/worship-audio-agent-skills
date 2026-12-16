@@ -29,7 +29,8 @@ Use REAPER for native preset import, stereo sources, automation, routing, extern
 8. Treat installed plugins as candidates, not automatic recommendations.
 9. Do not count a plugin as tested just because it loaded with default settings. A useful candidate needs a source-specific role, deliberate starting settings or preset choice, and evidence from the same comparison section.
 10. Start with a written goal. State the audible change and what must be preserved. After rendering, record a qualitative outcome per focus, or listening pending if unheard. Only reference-driven matching calls for a similarity scorecard.
-11. Before multi-pass Waves iteration, build a source-specific candidate palette. Treat prior approved/exported/native chains for the same source as evidence anchors, not taste defaults: import them faithfully, listen against the active user aimpoint, and let the evidence decide. Include at least one such prior chain early when available, plus at least one alternate topology unless the user explicitly asks for refinement only.
+11. For vocals, follow [vocal decision authority](../../workflows/mix-lab.md#vocal-decision-authority). Implement only the processing role selected by the WSG guide. Skip the palette and topology requirements below unless the engineer explicitly requests broader exploration. Preserve saved chains for comparison.
+    For other sources, build a source-specific candidate palette before multi-pass iteration. Include a faithful prior chain early when available and at least one alternate topology unless the user requests refinement only.
 12. Loudness-match insert/bypass and candidate renders before ranking.
 13. Reject clipping, crackle, hash, pumping, obvious tuning artifacts, over-expanded phrases, or lost lyric intelligibility before asking for taste.
 14. Use this skill for Waves `.xps` shape, chain, compatibility, and transfer planning. Switch to `reaper-session-automation` for live REAPER export/import execution, and to `superrack-session-files` for `.sprk` patching or SuperRack-specific session/rack validation.
@@ -53,7 +54,7 @@ For Mix Lab follow [rule-based iteration](../../workflows/mix-lab.md#rule-based-
    - Protection/measurement: L2/L3-LL/L4, WLM, meters.
    - If the only known fact is "this plugin is installed," stop at inventory/discovery and ask `reaper-session-automation` to verify exact names or parameters instead of presenting it as a mix candidate.
 
-3. Build a candidate palette for iteration:
+3. Build a candidate palette for non-vocal work or explicitly requested exploration:
    - Read `references/source-candidate-palettes.md` for the source type.
    - Read `references/musical-palette-expansion-sources.md` when the task asks for broader exploration, 10+ passes, or a less familiar source/plugin family.
    - Check for prior approved/exported/native chains or presets for the same source. These are hypotheses with provenance, not recommendations. Include the strongest relevant prior chain early, import it faithfully, and audition it against the active aimpoint; if it does not apply, state why.
@@ -90,7 +91,7 @@ For Mix Lab follow [rule-based iteration](../../workflows/mix-lab.md#rule-based-
 - Read `references/superrack-host-latency-cpu-planning.md` when choosing between SuperRack SoundGrid, SuperRack Performer, LV1, REAPER staging, broadcast-only use, or when CPU/artifact/latency risk affects the chain.
 - Read `references/waves-plugin-decision-matrix.md` for source-specific plugin choices and first-line alternatives.
 - Read `references/waves-superrack-operational-reference.md` for live-safety, latency posture, SoundGrid/Performer cautions, and operational metadata.
-- Read `references/source-candidate-palettes.md` before multi-pass Waves iterations, especially when the user wants broader exploration across instruments, voice types, or plugin families.
+- Read `references/source-candidate-palettes.md` for multi-pass non-vocal work or when the engineer explicitly requests broader exploration.
 - Read `references/waves-xps-transfer.md` when exporting, importing, decomposing, inspecting, or planning `.xps` preset/chain movement between REAPER and SuperRack.
 - Read `references/musical-palette-expansion-sources.md` when broadening palettes from FOH live-chain examples, church/worship case studies, StudioVerse popularity patterns, or plugin manuals/product pages after the official eligibility gate passes.
 - Read `references/waves-next-move-map.md` when translating common worship-mix diagnoses into Waves-specific next moves.

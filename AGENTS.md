@@ -6,7 +6,9 @@ For Mix Lab diagnosis, iteration and comparisons, read `skills/mix-critical-list
 analysis and the REAPER skill's configured interpreter for REAPER operations.
 Start with the musical goal and applicable engineering rules. For vocal work
 use the shared [vocal engineering guide](skills/live-worship-mix-engineering/references/vocal-engineering.md)
-for planning and post-reveal review. Local notes are optional.
+as the sole default engineering approach for planning and post-reveal review.
+Follow [vocal decision authority](workflows/mix-lab.md#vocal-decision-authority)
+when skills disagree. The engineer has the final say. Local notes are optional.
 Follow the rule-based iteration in `workflows/mix-lab.md`.
 For a fresh vocal chain, follow the guide’s ordered vocal build from the dry mic.
 Use the top-three approach for troubleshooting. Measure the baseline, make reversible
