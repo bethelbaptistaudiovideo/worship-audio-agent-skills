@@ -39,7 +39,7 @@ For Mix Lab use [rule-based iteration](../../workflows/mix-lab.md#rule-based-ite
 - Render diagnostics, artifact gates, codec/true-peak/crest/mid-side evidence: use `mix-render-diagnostics`.
 - Waves/SuperRack-compatible plugin choices: use `waves-live-plugin-chains`; `.sprk` or `.xps` inspection/patching: use `superrack-session-files`.
 - Common vocal, band, drum, effects, gate, or master next moves: read `references/next-move-map.md`.
-- When planning a vocal test or reviewing a revealed result in Mix Lab, consult `.mixlab/guidance/vocals.md` at the checkout root if present. Treat local suggestions as hypotheses. Select one that fits the symptom and output path. Keep diagnoses, settings and source notes out of the blind listening pass.
+- For vocal diagnosis, planning and post-reveal review, read [Vocal engineering](references/vocal-engineering.md). Use its course examples and checks to choose a test that fits the symptom and output path. Optional local notes in `.mixlab/guidance/vocals.md` can add detail. Keep diagnoses, settings and source notes out of blind listening.
 - Scoring, ranking, or "what is weak?": read `references/rubric.md`, `references/section-analysis.md`, and `references/analysis-blind-spots.md`.
 - Source capture, mic technique, spill, feedback, inconsistent tone, or hollow speech: read `references/source-capture-and-intelligibility.md`.
 - Stream path, room mics, audience mics, FOH/matrix/broadcast workflow, or online translation: read `references/livestream-translation-playbook.md`.

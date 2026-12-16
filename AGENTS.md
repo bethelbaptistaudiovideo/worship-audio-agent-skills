@@ -5,8 +5,9 @@ For Mix Lab diagnosis, iteration and comparisons, read `skills/mix-critical-list
 `workflows/mix-lab.md`. Use the pinned Sounding.Board environment for offline
 analysis and the REAPER skill's configured interpreter for REAPER operations.
 Start with the musical goal and applicable engineering rules. For vocal work
-consult the private Sunday Vocal Formula guide in `.mixlab/guidance/vocals.md`
-when available. Follow the rule-based iteration in `workflows/mix-lab.md`.
+use the shared [vocal engineering guide](skills/live-worship-mix-engineering/references/vocal-engineering.md)
+for planning and post-reveal review. Local notes are optional.
+Follow the rule-based iteration in `workflows/mix-lab.md`.
 Prioritize up to three audible problems, measure the baseline, make reversible
 changes, remeasure and listen blind before deciding what to retain.
 Default to a written brief and one audible question per blind trial.
