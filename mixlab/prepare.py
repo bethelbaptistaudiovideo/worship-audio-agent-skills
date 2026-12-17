@@ -162,6 +162,7 @@ def prepare(
     brief: str | None = None,
     focus: str | None = None,
     mode: str | None = None,
+    hidden_repeat: bool = False,
 ):
     if run.exists():
         raise ValueError(f"Choose a fresh run directory. {run} already exists")
@@ -195,7 +196,8 @@ def prepare(
     target = min(-18.0, *(m.lufs - m.true_peak_dbfs - 1.1 for _, m, _ in clips))
     rng = secrets.SystemRandom()
     order = list(range(len(candidates) + 1))
-    order.append(rng.choice(order))
+    if hidden_repeat:
+        order.append(rng.choice(order))
     rng.shuffle(order)
     mapping = {chr(65 + i): n for i, n in enumerate(order)}
     # In hybrid mode the anchor illustrates a trait, not a whole-file metric target.
@@ -259,6 +261,7 @@ def prepare(
         dict(
             run_id=run_id,
             labels=mapping,
+            hidden_repeat=hidden_repeat,
             sources=sources,
             start_seconds=start,
             target_lufs=target,
@@ -270,18 +273,21 @@ def prepare(
         run_id=run_id,
         listener="",
         observations={k: {"second": None, "heard": ""} for k in mapping},
-        matching_pair=None,
+        uncertain=False,
         preferred=None,
         confidence="",
         reason="",
         next_test="",
     )
+    if hidden_repeat:
+        notes["matching_pair"] = None
     save(run / "notes.json", notes)
     # Publish the blind manifest last. A failed preparation cannot be auditioned.
     manifest = dict(
         run_id=run_id,
         question=question,
         labels=list(mapping),
+        hidden_repeat=hidden_repeat,
         duration=clips[0][1].duration_seconds,
         reference=bool(reference),
         aimpoint=aimpoint,

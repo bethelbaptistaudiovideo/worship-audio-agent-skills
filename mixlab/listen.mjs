@@ -12,7 +12,8 @@ export async function audition(repl, run, selection) {
     !/^(Reference|[A-H])$/.test(label) || !available.includes(label))) {
     throw Error("Select labels from the blind manifest");
   }
-  repl.write({ trial: trial.run_id, aimpoint: trial.aimpoint, question: trial.question });
+  repl.write({ trial: trial.run_id, aimpoint: trial.aimpoint, question: trial.question,
+    hidden_repeat: trial.hidden_repeat ?? true });
   for (const label of labels) {
     const wav = await readFile(join(dir, label + ".wav"));
     if (wav.toString("ascii", 0, 4) !== "RIFF" || wav.toString("ascii", 8, 12) !== "WAVE")

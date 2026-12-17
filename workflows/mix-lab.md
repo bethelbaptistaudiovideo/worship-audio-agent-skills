@@ -49,7 +49,7 @@ Start with the user's words. Describe the role of the source, the quality to pre
 
 | Mode | When to use it | What the listener hears |
 | --- | --- | --- |
-| `language-first` | Default without a reference. Judge the change against the written goal. | Randomized, matched clips with one hidden repeat |
+| `language-first` | Default without a reference. Judge the change against the written goal. | Two randomized, matched clips by default |
 | `hybrid` | A brief plus an authorized excerpt for one trait. State what to borrow and what to ignore. | The anchor first, then the same blind procedure |
 | `reference-driven` | Explicitly match a comparable recording. Check source role, register and section. | The reference first, then the blind procedure |
 
@@ -63,16 +63,18 @@ For a saved REAPER project, run `& .\external\Sounding.Board\.venv\Scripts\pytho
 
 For an isolated 48 kHz mono WAV and supported plugins, use [headless Waves rendering](headless-waves.md) to print a baseline and variants. Use the [REAPER workflow](reaper-to-superrack-iteration.md) for session routing, stereo, automation, other plugins and full-mix confirmation. Keep the source file offset distinct from the project time passed to `prepare --start`.
 
-Compare one known-good baseline and one to six alternatives. Verify identical time bounds, playback alignment, track FX and routing. Use a fresh directory for every section. The listening tool accepts mono or stereo WAV excerpts of 1–60 seconds. The compared renders must have the same frame count, channel count and sample rate. A separate reference can be a comparable phrase from another recording.
+Compare one baseline and one candidate by default. Ask a direct question about the same audible event in A and B. Separate detecting a difference from preferring it. Use original measurements for absolute level changes because playback matching can remove them. Verify identical time bounds, playback alignment, track FX and routing. Use a fresh directory for each section and pair. The listening tool accepts mono or stereo WAV excerpts of 1–60 seconds. The compared renders must have the same frame count, channel count and sample rate. A separate reference can be a comparable phrase from another recording.
 
 ```powershell
 $py = '.\external\Sounding.Board\.venv\Scripts\python.exe'
 $run = '.mixlab/verse-01'
 & $py -m mixlab prepare $run --start 306 --baseline 'renders/current.wav' `
-    --candidate 'renders/gentle.wav' --candidate 'renders/stronger.wav' `
+    --candidate 'renders/gentle.wav' `
     --brief-file workflows/lead-vocal-brief.txt --focus 'Diction' `
     --question 'Which version keeps the consonants clear without sounding lispy?'
 ```
+
+For a deliberate multiway comparison, supply up to six `--candidate` arguments. Add `--hidden-repeat` to include one randomized duplicate for a consistency check. A baseline, two candidates and this flag give three versions plus one repeat. An optional reference stays separate. Existing runs without a `hidden_repeat` field retain their original repeat check.
 
 `--start` records the source timeline offset in seconds. It does not trim the files. Language-first and hybrid retain Sounding.Board deltas relative to the baseline for diagnosis after listening. Only reference-driven produces a similarity scorecard against the target WAV. Technical similarity cannot establish a musical preference.
 
@@ -94,15 +96,15 @@ const { audition } = await import(pathToFileURL(nodeRepl.cwd + "/mixlab/listen.m
 await audition(nodeRepl, ".mixlab/verse-01")
 ```
 
-The listener fills in `notes.json` before opening `private/`. Preserve the run ID. Set `listener` to `gpt-6.3-astra` or `human`. For each label give a clip-relative `second` and a concrete description in `heard`. Use a two-label array for `matching_pair` or null if unsure. Set `preferred` to a label or null for a tie, `confidence` to low, medium or high, then give the reason and one reversible next test.
+The listener fills in `notes.json` before opening `private/`. Preserve the run ID. Set `listener` to `gpt-6.3-astra` or `human`. For each label give a clip-relative `second` and a concrete description in `heard`. Set `preferred` to a label or null for a tie. If you cannot judge reliably, use `preferred: null` and `uncertain: true`. Only fill in `matching_pair` when the template includes it. Give two labels or null if unsure. Record confidence, the reason and one reversible next test.
 
 ```powershell
 & $py -m mixlab review $run
 ```
 
-Review validates the notes and WAV hashes and writes `review.json` once. It reveals the duplicate, source times and links to Sounding.Board HTML reports. The local `private/key.json` includes original measurements, comparison deltas, compensation, printed loudness and peak estimates. Read it only after the trial. A miss, tie or uncertainty calls for a new trial or human listening. One correct repeat can happen by chance. Keep the engineer's final taste call distinct from the reference score and the model's judgment.
+Review validates the notes, trial design and WAV hashes and writes `review.json` once. It reveals the source times, any duplicate and links to Sounding.Board HTML reports. Read `private/key.json` only after the trial. Compare the predicted benefit with the measurements, compensation and observed tradeoffs on another passage.
 
-Review checks that the written goal is unchanged. It returns `inconclusive` for a missed or unknown repeat, `tie` for a correct repeat without a preference and `provisional_preference` for a correct repeat with a choice. Preserve the observation even when a preference cannot be trusted. Report what changed by ear, what was measured, what remains uncertain and one reversible test. No numerical taste grade is needed. Only the engineer can confirm a durable preference. If native listening is unavailable, leave the trial pending for a listener.
+Default reviews report `repeat_check: not_requested`. A choice gives `provisional_preference`, a confident lack of preference gives `tie`, and uncertainty gives `inconclusive`. An optional missed or unknown repeat also makes the outcome inconclusive. One correct repeat can happen by chance. Keep the baseline on uncertainty or a tie. Ask for human review if subtle differences matter. If audio is unavailable, leave listening pending.
 
 ## Iterate and check a session copy
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Mix Lab Critical Listening"
   short_description: "Compare blind renders and check the listening evidence"
-  default_prompt: "Use $mix-critical-listening to listen blind with Astra against a written goal, check the hidden repeat, then compare timestamped observations with Sounding.Board and suggest one reversible change."
+  default_prompt: "Use $mix-critical-listening for a blind A/B comparison with one targeted question. Compare timestamped observations with Sounding.Board after reveal and suggest one reversible change."

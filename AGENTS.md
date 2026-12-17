@@ -13,7 +13,9 @@ Follow the rule-based iteration in `workflows/mix-lab.md`.
 For a fresh vocal chain, follow the guide’s ordered vocal build from the dry mic.
 Use the top-three approach for troubleshooting. Measure the baseline, make reversible
 changes, remeasure and listen blind before deciding what to retain.
-Default to a written brief and one audible question per blind trial.
+Default to a written brief, a blind A/B pair and one targeted audible question.
+Check measurements before and after processing and discuss them after reveal.
+Use `--hidden-repeat` only for an intentional consistency check.
 Reference audio is optional. Keep listener judgments,
 technical measurements and confirmed human preferences separate. A tie
 or an inconclusive result is valid. Never require a numerical taste grade.

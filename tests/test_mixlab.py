@@ -31,7 +31,9 @@ def read(path):
 def test_blind_pack(trial):
     manifest = read(trial / "blind/manifest.json")
     key = read(trial / "private/key.json")
-    assert set(manifest) == {"run_id", "question", "labels", "duration", "reference", "aimpoint"}
+    assert set(manifest) == {
+        "run_id", "question", "labels", "duration", "reference", "aimpoint", "hidden_repeat"
+    }
     assert (
         manifest["aimpoint"]
         == key["aimpoint"]
@@ -39,7 +41,9 @@ def test_blind_pack(trial):
     )
     assert not manifest["reference"]
     assert not (trial / "blind/Reference.wav").exists()
-    assert sorted(manifest["labels"]) == list("ABC")
+    assert manifest["labels"] == list("AB")
+    assert manifest["hidden_repeat"] is key["hidden_repeat"] is False
+    assert "matching_pair" not in read(trial / "notes.json")
     assert set(key["labels"].values()) == {0, 1}
     assert len({p.read_bytes() for p in (trial / "blind").glob("*.wav")}) == 2
     for source in key["sources"]:
@@ -108,10 +112,27 @@ def fill(run):
     return notes
 
 
+@pytest.fixture(scope="module")
+def repeated(tmp_path_factory, trial):
+    run = tmp_path_factory.mktemp("repeat") / "run"
+    result = prepare(run, trial.parent / "tone-0.wav", [trial.parent / "tone-1.wav"],
+                     "Which rises?", hidden_repeat=True)
+    assert result["labels"] == list("ABC") and result["hidden_repeat"]
+    assert "matching_pair" in read(run / "notes.json")
+    return run
+
+
+@pytest.mark.parametrize("legacy", [False, True])
 @pytest.mark.parametrize("mode", ["pass", "miss", "inconclusive"])
-def test_review_once(tmp_path, trial, mode):
-    run = Path(shutil.copytree(trial, tmp_path / "run"))
+def test_review_once(tmp_path, repeated, mode, legacy):
+    run = Path(shutil.copytree(repeated, tmp_path / "run"))
     notes = fill(run)
+    if legacy:
+        del notes["uncertain"]
+        for file in ("private/key.json", "blind/manifest.json"):
+            data = read(run / file)
+            del data["hidden_repeat"]
+            save(run / file, data)
     mapping = read(run / "private/key.json")["labels"]
     if mode != "inconclusive":
         notes["matching_pair"] = next(
@@ -129,7 +150,26 @@ def test_review_once(tmp_path, trial, mode):
         review(run)
 
 
-def test_brief_reaches_listener_and_review(tmp_path, trial, monkeypatch):
+@pytest.mark.parametrize("uncertain", [False, True])
+def test_direct_review(tmp_path, trial, uncertain):
+    run = Path(shutil.copytree(trial, tmp_path / "run"))
+    notes = fill(run)
+    notes["matching_pair"] = ["A", "B"]
+    save(run / "notes.json", notes)
+    with pytest.raises(ValueError, match="no hidden repeat"):
+        review(run)
+    del notes["matching_pair"]
+    if uncertain:
+        notes.update(uncertain=True, preferred=None)
+    save(run / "notes.json", notes)
+    result = review(run)
+    assert result["repeat"] is None and result["repeat_check"] == "not_requested"
+    assert result["outcome"] == ("inconclusive" if uncertain else "provisional_preference")
+    assert result["decision"] == ("retest_or_tie" if uncertain else "human_review")
+
+
+@pytest.mark.parametrize("hidden", [False, True])
+def test_brief_reaches_listener_and_review(tmp_path, trial, monkeypatch, hidden):
     brief = tmp_path / "private-name.txt"
     brief.write_text(
         "Warm vowels. Clear endings. Keep the singer’s phrasing.\n", encoding="utf-8-sig"
@@ -152,6 +192,7 @@ def test_brief_reaches_listener_and_review(tmp_path, trial, monkeypatch):
             str(trial.parent / "tone-0.wav"),
             "--candidate",
             str(trial.parent / "tone-1.wav"),
+            *(["--hidden-repeat"] if hidden else []),
         ],
     )
     main()
@@ -166,9 +207,11 @@ def test_brief_reaches_listener_and_review(tmp_path, trial, monkeypatch):
     notes = fill(run)
     notes["preferred"] = None
     mapping = read(run / "private/key.json")["labels"]
-    notes["matching_pair"] = next(
-        [a, b] for a in mapping for b in mapping if a != b and mapping[a] == mapping[b]
-    )
+    assert manifest["hidden_repeat"] is hidden
+    if hidden:
+        notes["matching_pair"] = next(
+            [a, b] for a in mapping for b in mapping if a != b and mapping[a] == mapping[b]
+        )
     save(run / "notes.json", notes)
     result = review(run)
     assert result["aimpoint"] == expected
@@ -193,12 +236,11 @@ def test_native_audition_shares_only_blind_prompt_and_clips(trial):
             "trial": manifest["run_id"],
             "question": manifest["question"],
             "aimpoint": manifest["aimpoint"],
+            "hidden_repeat": False,
         },
         "A",
         True,
         "B",
-        True,
-        "C",
         True,
     ]
 
@@ -236,6 +278,24 @@ def test_invalid_brief_stops_before_reading_audio(tmp_path, options):
     with pytest.raises(ValueError):
         prepare(tmp_path / "run", Path("missing.wav"), [Path("other.wav")], "Listen", **options)
     assert not (tmp_path / "run").exists()
+
+
+def test_three_plus_one(tmp_path, trial):
+    path = trial.parent / "tone-0.wav"
+    x, sr = sf.read(path)
+    other = tmp_path / "third.wav"
+    sf.write(other, x[::-1], sr)
+    run = tmp_path / "three"
+    manifest = prepare(
+        run, path, [trial.parent / "tone-1.wav", other], "Which rises?", hidden_repeat=True
+    )
+    assert manifest["labels"] == list("ABCD")
+    assert len({p.read_bytes() for p in (run / "blind").glob("*.wav")}) == 3
+    save(run / "notes.json", fill(run))
+    manifest["hidden_repeat"] = False
+    save(run / "blind/manifest.json", manifest)
+    with pytest.raises(ValueError, match="repeat design"):
+        review(run)
 
 
 def test_changed_brief_and_legacy_run(tmp_path, trial):
@@ -350,7 +410,6 @@ def test_bus_evidence_appears_only_after_review(tmp_path):
     assert set(p.name for p in (run / "blind").iterdir()) == {
         "A.wav",
         "B.wav",
-        "C.wav",
         "Reference.wav",
         "manifest.json",
     }

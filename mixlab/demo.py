@@ -30,7 +30,7 @@ def demo(folder):
         folder / "trial",
         folder / "tone-0.wav",
         [folder / "tone-1.wav"],
-        "Describe the pitch direction of each phrase. Which two sound alike?",
+        "Which phrase rises in pitch?",
     )
 
 

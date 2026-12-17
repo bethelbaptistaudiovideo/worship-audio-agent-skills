@@ -109,6 +109,10 @@ def main():
     pack.add_argument("run", type=Path)
     pack.add_argument("--baseline", type=Path, required=True)
     pack.add_argument("--candidate", type=Path, required=True, action="append", dest="candidates")
+    pack.add_argument(
+        "--hidden-repeat", action="store_true",
+        help="Add a duplicate for a consistency check. Default: one clip per input.",
+    )
     brief = pack.add_mutually_exclusive_group()
     brief.add_argument("--brief", help="Blind-safe description of the desired sound")
     brief.add_argument("--brief-file", type=Path, help="Reusable UTF-8 text brief for the listener")
